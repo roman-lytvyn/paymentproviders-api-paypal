@@ -69,14 +69,27 @@ public class RequestTests
 		Assert.That(stub.Bodies[0], Is.Empty);
 	}
 
-	[Test]
-	public async Task TheQrCodeIsReturnedAsReceived()
+	[TestCase("--part\r\nContent-Disposition: form-data; name=\"image\"\r\nContent-Type: text/plain\r\n\r\nAQID\r\n--part--\r\n")]
+	[TestCase("--part\r\nContent-Type: text/plain\r\n\r\nAQ\r\nID\r\n--part--")]
+	[TestCase("AQID")]
+	public async Task TheQrCodeImageIsDecoded(string body)
 	{
-		var stub = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[] { 1, 2, 3 }) });
+		var stub = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
 
 		var result = await stub.Client().Invoices.GenerateQrCodeAsync("INV-1");
 
 		Assert.That(result.Value, Is.EqualTo(new byte[] { 1, 2, 3 }));
+	}
+
+	[Test]
+	public async Task AnUnreadableQrCodeIsAnError()
+	{
+		var stub = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("not an image") });
+
+		var result = await stub.Client().Invoices.GenerateQrCodeAsync("INV-1");
+
+		Assert.That(result.IsSuccess, Is.False);
+		Assert.That(result.Value, Is.Null);
 	}
 
 	[TestCase("-----BEGIN CERTIFICATE-----")]
