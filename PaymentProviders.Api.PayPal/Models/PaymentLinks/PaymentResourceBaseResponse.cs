@@ -27,6 +27,7 @@ public class PaymentResourceBaseResponse
     public string? UpdateTime { get; set; }
 
     /// <summary>Status of the payment resource.</summary>
+    /// <seealso cref="PaymentResourceBaseResponseStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

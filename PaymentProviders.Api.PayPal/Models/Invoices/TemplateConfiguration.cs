@@ -34,6 +34,7 @@ public class TemplateConfiguration
     public bool? ShowAdditionalItemFields { get; set; }
 
     /// <summary>Represents the user's preferred mode for creating discounts. Determines whether "One-time discount" or "Save for future invoices" is preselected when creating a new discount.</summary>
+    /// <seealso cref="DiscountModePreference"/>
     [JsonProperty("discount_mode_preference")]
     public string? DiscountModePreference { get; set; }
 

@@ -15,10 +15,12 @@ public class TrackingTracker
     public string? TrackingNumber { get; set; }
 
     /// <summary>The type of tracking number.</summary>
+    /// <seealso cref="TrackingNumberType"/>
     [JsonProperty("tracking_number_type")]
     public string? TrackingNumberType { get; set; }
 
     /// <summary>The status of the item shipment. For allowed values, see Shipping Statuses.</summary>
+    /// <seealso cref="TrackingStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 
@@ -55,10 +57,12 @@ public class TrackingTracker
     public string? LastUpdatedTime { get; set; }
 
     /// <summary>To denote whether the shipment is sent forward to the receiver or returned back.</summary>
+    /// <seealso cref="TrackingTrackerShipmentDirection"/>
     [JsonProperty("shipment_direction")]
     public string? ShipmentDirection { get; set; }
 
     /// <summary>To denote which party uploaded the shipment tracking info.</summary>
+    /// <seealso cref="TrackingTrackerShipmentUploader"/>
     [JsonProperty("shipment_uploader")]
     public string? ShipmentUploader { get; set; }
 

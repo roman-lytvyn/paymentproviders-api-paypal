@@ -19,6 +19,7 @@ public class PayoutItem
     public string? ActivityId { get; set; }
 
     /// <summary>The item transaction status. Note: For <c>POST/v1/payments/payouts-item/{payout_item_id}/cancel</c>, the only possible <c>transaction_status</c> value is <c>RETURNED</c>.</summary>
+    /// <seealso cref="TransactionEnum"/>
     [JsonProperty("transaction_status")]
     public string? TransactionStatus { get; set; }
 

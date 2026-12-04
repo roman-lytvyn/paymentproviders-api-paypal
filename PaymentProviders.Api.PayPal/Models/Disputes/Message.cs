@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Message
 {
     /// <summary>Indicates whether the customer, merchant, or dispute arbiter posted the message.</summary>
+    /// <seealso cref="MessagePostedBy"/>
     [JsonProperty("posted_by")]
     public string? PostedBy { get; set; }
 

@@ -1,6 +1,6 @@
 namespace PaymentProviders.Api.PayPal;
 
-/// <summary>Connection settings of a <see cref="PayPalClient"/>.</summary>
+/// <summary>Connection settings of a <see cref="PayPalApiClient"/>.</summary>
 public class PayPalApiSettings
 {
 	/// <summary>Client ID of the REST API app.</summary>

@@ -30,14 +30,17 @@ public class Card
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response. DEPRECATED See type</summary>
+    /// <seealso cref="CardCardType"/>
     [JsonProperty("card_type")]
     public string? CardType { get; set; }
 
     /// <summary>The payment card type.</summary>
+    /// <seealso cref="CardType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

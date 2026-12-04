@@ -51,6 +51,6 @@ public class StubHandler : HttpMessageHandler
 		return response;
 	}
 
-	public PayPalClient Client(PayPalEnvironment environment = PayPalEnvironment.Sandbox) =>
+	public PayPalApiClient Client(PayPalEnvironment environment = PayPalEnvironment.Sandbox) =>
 		new(new PayPalApiSettings { ClientId = "client-id", ClientSecret = "client-secret", Environment = environment }, innerHandler: this);
 }

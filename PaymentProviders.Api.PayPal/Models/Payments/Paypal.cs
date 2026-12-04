@@ -14,6 +14,7 @@ public class Paypal
     public string? CountryCode { get; set; }
 
     /// <summary>Returns a product code.</summary>
+    /// <seealso cref="CreditProductButtonCode"/>
     [JsonProperty("product_code")]
     public string? ProductCode { get; set; }
 

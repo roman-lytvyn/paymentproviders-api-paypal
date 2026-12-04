@@ -13,6 +13,7 @@ public class NetworkTransactionReferenceEntity
     public string? Date { get; set; }
 
     /// <summary>Name of the card network through which the transaction was routed.</summary>
+    /// <seealso cref="NetworkTransactionReferenceEntityNetwork"/>
     [JsonProperty("network")]
     public string? Network { get; set; }
 

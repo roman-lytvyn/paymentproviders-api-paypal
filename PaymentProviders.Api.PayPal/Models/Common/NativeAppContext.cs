@@ -14,6 +14,7 @@ public class NativeAppContext
     public string? CancelAppUrl { get; set; }
 
     /// <summary>Operating System type of the device that the buyer is using.</summary>
+    /// <seealso cref="NativeAppContextOsType"/>
     [JsonProperty("os_type")]
     public string? OsType { get; set; }
 

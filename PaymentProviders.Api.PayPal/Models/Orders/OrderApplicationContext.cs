@@ -16,16 +16,19 @@ public class OrderApplicationContext
     public string? Locale { get; set; }
 
     /// <summary>DEPRECATED. DEPRECATED. The type of landing page to show on the PayPal site for customer checkout. The fields in <c>application_context</c> are now available in the <c>experience_context</c> object under the <c>payment_source</c> which supports them (eg. <c>payment_source.paypal.experience_context.landing_page</c>). Please specify this field in the <c>experience_context</c> object instead of the <c>application_context</c> object. DEPRECATED See Since Version payment_source.paypal.experience_context.landing_page 2.9</summary>
+    /// <seealso cref="OrderApplicationContextLandingPage"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("landing_page")]
     public string? LandingPage { get; set; }
 
     /// <summary>DEPRECATED. DEPRECATED. The shipping preference: Displays the shipping address to the customer. Enables the customer to choose an address on the PayPal site. Restricts the customer from changing the address during the payment-approval process. . The fields in <c>application_context</c> are now available in the <c>experience_context</c> object under the <c>payment_source</c> which supports them (eg. <c>payment_source.paypal.experience_context.shipping_preference</c>). Please specify this field in the <c>experience_context</c> object instead of the <c>application_context</c> object. DEPRECATED See Since Version payment_source.paypal.experience_context.shipping_preference 2.9</summary>
+    /// <seealso cref="OrderApplicationContextShippingPreference"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 
     /// <summary>DEPRECATED. Configures a Continue or Pay Now checkout flow. The fields in <c>application_context</c> are now available in the <c>experience_context</c> object under the <c>payment_source</c> which supports them (eg. <c>payment_source.paypal.experience_context.user_action</c>). Please specify this field in the <c>experience_context</c> object instead of the <c>application_context</c> object.</summary>
+    /// <seealso cref="OrderApplicationContextUserAction"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }

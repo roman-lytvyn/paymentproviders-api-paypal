@@ -10,6 +10,7 @@ public class PayoutSenderBatchHeader
     public string? SenderBatchId { get; set; }
 
     /// <summary>The ID type that identifies the payment receiver.</summary>
+    /// <seealso cref="RecipientEnum"/>
     [JsonProperty("recipient_type")]
     public string? RecipientType { get; set; }
 

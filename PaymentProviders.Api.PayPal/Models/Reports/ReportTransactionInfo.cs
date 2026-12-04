@@ -18,6 +18,7 @@ public class ReportTransactionInfo
     public string? PaypalReferenceId { get; set; }
 
     /// <summary>The PayPal reference ID type.</summary>
+    /// <seealso cref="ReportTransactionInfoPaypalReferenceIdType"/>
     [JsonProperty("paypal_reference_id_type")]
     public string? PaypalReferenceIdType { get; set; }
 

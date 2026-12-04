@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class AcknowledgeReturnItemResponseOptions
 {
     /// <summary>The types of response when the merchant acknowledges a returned item.</summary>
+    /// <seealso cref="AcknowledgementType"/>
     [JsonProperty("acknowledgement_types")]
     public List<string>? AcknowledgementTypes { get; set; }
 }

@@ -15,6 +15,7 @@ public class SupportingInfo
     public List<Document>? Documents { get; set; }
 
     /// <summary>The source of the Information.</summary>
+    /// <seealso cref="SupportingInfoSource"/>
     [JsonProperty("source")]
     public string? Source { get; set; }
 
@@ -23,6 +24,7 @@ public class SupportingInfo
     public string? ProvidedTime { get; set; }
 
     /// <summary>The dispute life cycle stage for the supporting info.</summary>
+    /// <seealso cref="DisputeLifecycleStage"/>
     [JsonProperty("dispute_life_cycle_stage")]
     public string? DisputeLifeCycleStage { get; set; }
 }

@@ -14,14 +14,17 @@ public class VaultVenmoWalletBase
     public string? Description { get; set; }
 
     /// <summary>Expected business/pricing model for the billing agreement.</summary>
+    /// <seealso cref="VaultVenmoWalletBaseUsagePattern"/>
     [JsonProperty("usage_pattern")]
     public string? UsagePattern { get; set; }
 
     /// <summary>The usage type associated with the Venmo payment token.</summary>
+    /// <seealso cref="VaultVenmoWalletBaseUsageType"/>
     [JsonProperty("usage_type")]
     public string? UsageType { get; set; }
 
     /// <summary>The customer type associated with the Venmo payment token. This is to indicate whether the customer acting on the merchant / platform is either a business or a consumer.</summary>
+    /// <seealso cref="VaultVenmoWalletBaseCustomerType"/>
     [JsonProperty("customer_type")]
     public string? CustomerType { get; set; }
 

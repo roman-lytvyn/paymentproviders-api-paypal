@@ -34,6 +34,7 @@ public class ItemRequest
     public string? Url { get; set; }
 
     /// <summary>The item category type.</summary>
+    /// <seealso cref="ItemRequestCategory"/>
     [JsonProperty("category")]
     public string? Category { get; set; }
 

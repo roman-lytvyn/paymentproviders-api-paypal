@@ -14,6 +14,7 @@ public class ShippingOption
     public string? Label { get; set; }
 
     /// <summary>A classification for the method of purchase fulfillment.</summary>
+    /// <seealso cref="ShippingType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

@@ -11,6 +11,7 @@ public class PaymentInstruction
     public List<PlatformFee>? PlatformFees { get; set; }
 
     /// <summary>The funds that are held payee by the marketplace/platform. This field is only applicable to merchants that been enabled for PayPal Complete Payments Platform for Marketplaces and Platforms capability.</summary>
+    /// <seealso cref="DisbursementMode"/>
     [JsonProperty("disbursement_mode")]
     public string? DisbursementMode { get; set; }
 

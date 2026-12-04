@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Frequency
 {
     /// <summary>The interval at which the subscription is charged or billed.</summary>
+    /// <seealso cref="FrequencyIntervalUnit"/>
     [JsonProperty("interval_unit")]
     public string? IntervalUnit { get; set; }
 

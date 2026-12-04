@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class OverridePaymentMethodDetail
 {
     /// <summary>The payment method types that can be configured in the payment method overrides object for invoice payments. Note: To use <c>PAY_BY_BANK</c>, you must first complete the onboarding process. Visit the onboarding page to get started. Once onboarding is complete, you can configure <c>PAY_BY_BANK</c> as a payment method.</summary>
+    /// <seealso cref="OverridePaymentMethodType"/>
     [JsonProperty("payment_method_type")]
     public string? PaymentMethodType { get; set; }
 

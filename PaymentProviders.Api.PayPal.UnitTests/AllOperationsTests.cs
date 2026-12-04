@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.UnitTests;
 public class AllOperationsTests
 {
 	private static IEnumerable<TestCaseData> Operations() =>
-		from property in typeof(PayPalClient).GetProperties()
+		from property in typeof(PayPalApiClient).GetProperties()
 		where property.PropertyType != typeof(AuthenticationService) // signs in differently, see AuthenticationTests
 		from method in property.PropertyType.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
 		where typeof(Task).IsAssignableFrom(method.ReturnType)

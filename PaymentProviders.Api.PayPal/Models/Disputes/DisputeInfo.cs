@@ -19,14 +19,17 @@ public class DisputeInfo
     public string? UpdateTime { get; set; }
 
     /// <summary>The reason for the item-level dispute. For information about the required information for each dispute reason and associated evidence type, see dispute reasons.</summary>
+    /// <seealso cref="DisputeReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 
     /// <summary>The overall status of the dispute, constant for all the parties involved at anytime during the dispute lifecycle.</summary>
+    /// <seealso cref="DisputeInfoStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 
     /// <summary>The user specific state of the dispute, could vary between parties during the dispute lifecycle.</summary>
+    /// <seealso cref="DisputeState"/>
     [JsonProperty("dispute_state")]
     public string? DisputeState { get; set; }
 
@@ -39,10 +42,12 @@ public class DisputeInfo
     public Cryptocurrency? DisputeAsset { get; set; }
 
     /// <summary>The stage in the dispute lifecycle.</summary>
+    /// <seealso cref="DisputeLifecycleStage"/>
     [JsonProperty("dispute_life_cycle_stage")]
     public string? DisputeLifeCycleStage { get; set; }
 
     /// <summary>The channel where the customer created the dispute.</summary>
+    /// <seealso cref="DisputeChannel"/>
     [JsonProperty("dispute_channel")]
     public string? DisputeChannel { get; set; }
 

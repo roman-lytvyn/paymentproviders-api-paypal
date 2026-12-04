@@ -11,6 +11,7 @@ public class RecurringSeries
     public string? Id { get; set; }
 
     /// <summary>The lifecycle status of a recurring invoice series. Determines the operational state and whether invoices are actively being generated.</summary>
+    /// <seealso cref="RecurringStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

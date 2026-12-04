@@ -17,6 +17,7 @@ public class CardVerificationDetails
     public string? Date { get; set; }
 
     /// <summary>DEPRECATED. This field is DEPRECATED. Please find the network data in the 'network' field under the 'network_transaction_reference' object instead of the 'verification' object.</summary>
+    /// <seealso cref="CardVerificationDetailsNetwork"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("network")]
     public string? Network { get; set; }

@@ -10,6 +10,7 @@ public class PaymentLinkTax
     public string? Name { get; set; }
 
     /// <summary>The method used to calculate this tax.</summary>
+    /// <seealso cref="PaymentLinkTaxType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

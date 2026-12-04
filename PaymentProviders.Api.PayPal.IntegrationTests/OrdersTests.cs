@@ -11,7 +11,7 @@ public class OrdersTests : TestsBase
 	{
 		var created = await Client.Orders.CreateAsync(new OrderRequest
 		{
-			Intent = "CAPTURE",
+			Intent = CheckoutPaymentIntent.Capture,
 			PurchaseUnits = new List<PurchaseUnitRequest>
 			{
 				new() { Amount = new AmountWithBreakdown { CurrencyCode = "USD", Value = "10.00" } }
@@ -23,6 +23,51 @@ public class OrdersTests : TestsBase
 		Assert.That(read.IsSuccess, Is.True, Describe(read));
 		Assert.That(read.Value!.Id, Is.EqualTo(created.Value.Id));
 		Assert.That(read.Value.PurchaseUnits![0].Amount!.Value, Is.EqualTo("10.00"));
+	}
+
+	[Test]
+	public async Task AMinimalOrderGivesTheBuyerAnApprovalLink()
+	{
+		var order = await Client.Orders.CreateAsync(new OrderRequest
+		{
+			Intent = CheckoutPaymentIntent.Capture,
+			PurchaseUnits = new List<PurchaseUnitRequest>
+			{
+				new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+			}
+		});
+
+		Assert.That(order.IsSuccess, Is.True, Describe(order));
+		Assert.That(order.Value!.Status, Is.EqualTo(OrderStatus.Created));
+		Assert.That(order.Value.Links!.Select(link => link.Rel), Does.Contain("approve"));
+	}
+
+	[Test]
+	public async Task AnOrderWithReturnAddressesGivesThePayerActionLink()
+	{
+		var order = await Client.Orders.CreateAsync(new OrderRequest
+		{
+			Intent = CheckoutPaymentIntent.Capture,
+			PurchaseUnits = new List<PurchaseUnitRequest>
+			{
+				new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+			},
+			PaymentSource = new PaymentSource
+			{
+				Paypal = new PaypalWallet
+				{
+					ExperienceContext = new PaypalWalletExperienceContext
+					{
+						ReturnUrl = "https://example.com/thank-you",
+						CancelUrl = "https://example.com/cart"
+					}
+				}
+			}
+		}, new PayPalRequestOptions { RequestId = Guid.NewGuid().ToString() });
+
+		Assert.That(order.IsSuccess, Is.True, Describe(order));
+		Assert.That(order.Value!.Status, Is.EqualTo(OrderStatus.PayerActionRequired));
+		Assert.That(order.Value.Links!.Select(link => link.Rel), Does.Contain("payer-action"));
 	}
 
 	[Test]

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class UniversalProductCode
 {
     /// <summary>The Universal Product Code type.</summary>
+    /// <seealso cref="UniversalProductCodeType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

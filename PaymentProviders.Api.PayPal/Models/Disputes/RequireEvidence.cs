@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RequireEvidence
 {
     /// <summary>The action. Indicates whether the state change enables the customer or merchant to submit evidence.</summary>
+    /// <seealso cref="RequireEvidenceAction"/>
     [JsonProperty("action")]
     public string? Action { get; set; }
 }

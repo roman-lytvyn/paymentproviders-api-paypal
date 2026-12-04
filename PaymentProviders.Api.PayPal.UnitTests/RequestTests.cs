@@ -36,7 +36,7 @@ public class RequestTests
 	public async Task ThePartnerAttributionIdOfTheSettingsIsSent()
 	{
 		var stub = new StubHandler();
-		var client = new PayPalClient(new PayPalApiSettings { ClientId = "id", ClientSecret = "secret", PartnerAttributionId = "partner-1" }, innerHandler: stub);
+		var client = new PayPalApiClient(new PayPalApiSettings { ClientId = "id", ClientSecret = "secret", PartnerAttributionId = "partner-1" }, innerHandler: stub);
 
 		await client.Orders.GetAsync("ORDER-1");
 

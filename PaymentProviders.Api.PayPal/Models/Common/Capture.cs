@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Capture
 {
     /// <summary>The status of the captured payment.</summary>
+    /// <seealso cref="CaptureStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 
@@ -47,6 +48,7 @@ public class Capture
     public SellerReceivableBreakdown? SellerReceivableBreakdown { get; set; }
 
     /// <summary>The funds that are held on behalf of the merchant.</summary>
+    /// <seealso cref="DisbursementMode"/>
     [JsonProperty("disbursement_mode")]
     public string? DisbursementMode { get; set; }
 

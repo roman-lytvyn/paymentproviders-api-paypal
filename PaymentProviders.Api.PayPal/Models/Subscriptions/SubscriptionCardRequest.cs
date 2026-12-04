@@ -22,10 +22,12 @@ public class SubscriptionCardRequest
     public string? SecurityCode { get; set; }
 
     /// <summary>The payment card type.</summary>
+    /// <seealso cref="CardType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
+    /// <seealso cref="SubscriptionCardRequestBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

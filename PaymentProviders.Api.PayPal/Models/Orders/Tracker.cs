@@ -11,6 +11,7 @@ public class Tracker
     public string? Id { get; set; }
 
     /// <summary>The status of the item shipment.</summary>
+    /// <seealso cref="TrackerStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

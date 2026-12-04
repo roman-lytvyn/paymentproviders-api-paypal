@@ -18,6 +18,7 @@ public class ApplePayDecryptedTokenData
     public string? DeviceManufacturerId { get; set; }
 
     /// <summary>Indicates the type of payment data passed, in case of Non China the payment data is 3DSECURE and for China it is EMV.</summary>
+    /// <seealso cref="ApplePayDecryptedTokenDataPaymentDataType"/>
     [JsonProperty("payment_data_type")]
     public string? PaymentDataType { get; set; }
 

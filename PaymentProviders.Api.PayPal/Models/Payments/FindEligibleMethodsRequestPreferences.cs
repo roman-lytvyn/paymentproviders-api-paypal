@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class FindEligibleMethodsRequestPreferences
 {
     /// <summary>This field specifies the payment flow, expected to provide a hint about which payment action the customer is intending to perform.</summary>
+    /// <seealso cref="FindEligibleMethodsRequestPreferencesPaymentFlow"/>
     [JsonProperty("payment_flow")]
     public string? PaymentFlow { get; set; }
 

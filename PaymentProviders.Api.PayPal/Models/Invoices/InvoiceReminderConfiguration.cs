@@ -11,10 +11,12 @@ public class InvoiceReminderConfiguration
     public string? Id { get; set; }
 
     /// <summary>The type of the auto reminder configuration.</summary>
+    /// <seealso cref="ReminderType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     /// <summary>The status of the auto reminder configuration.</summary>
+    /// <seealso cref="ReminderStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

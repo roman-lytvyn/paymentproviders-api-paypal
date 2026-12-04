@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RefundDetail
 {
     /// <summary>The PayPal refund type. Indicates whether the refund was paid through PayPal or externally in the invoicing flow. The record refund method supports the <c>EXTERNAL</c> refund type. The <c>PAYPAL</c> refund type is supported for backward compatibility.</summary>
+    /// <seealso cref="PaymentType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
@@ -22,6 +23,7 @@ public class RefundDetail
     public Money? Amount { get; set; }
 
     /// <summary>The payment mode or method through which the invoicer can accept the payments.</summary>
+    /// <seealso cref="RefundDetailMethod"/>
     [JsonProperty("method")]
     public string? Method { get; set; }
 }

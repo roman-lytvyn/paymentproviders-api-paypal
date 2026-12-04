@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class MakeOfferResponseOptions
 {
     /// <summary>The types of offer the merchant can offer the customer.</summary>
+    /// <seealso cref="OfferType"/>
     [JsonProperty("offer_types")]
     public List<string>? OfferTypes { get; set; }
 }

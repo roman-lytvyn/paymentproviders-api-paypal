@@ -14,6 +14,7 @@ public class FailedPaymentDetails
     public string? Time { get; set; }
 
     /// <summary>The reason code for the payment failure.</summary>
+    /// <seealso cref="FailedPaymentDetailsReasonCode"/>
     [JsonProperty("reason_code")]
     public string? ReasonCode { get; set; }
 

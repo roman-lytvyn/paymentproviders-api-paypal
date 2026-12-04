@@ -23,11 +23,13 @@ public class CardExperienceContext
     public string? Locale { get; set; }
 
     /// <summary>DEPRECATED. Vault Instruction on action to be performed after a successful payer approval.</summary>
+    /// <seealso cref="VaultInstruction"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("vault_instruction")]
     public string? VaultInstruction { get; set; }
 
     /// <summary>User Action on action to be performed after a successful payer approval.</summary>
+    /// <seealso cref="UserAction"/>
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }
 }

@@ -14,6 +14,7 @@ public class PaymentByOtherMeans
     public bool? ReceivedDuplicate { get; set; }
 
     /// <summary>The payment method.</summary>
+    /// <seealso cref="PaymentByOtherMeansPaymentMethod"/>
     [JsonProperty("payment_method")]
     public string? PaymentMethod { get; set; }
 

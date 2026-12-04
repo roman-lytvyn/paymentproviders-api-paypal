@@ -10,6 +10,7 @@ public class Extensions
     public bool? MerchantContacted { get; set; }
 
     /// <summary>The outcome when the customer has contacted the merchant.</summary>
+    /// <seealso cref="MerchantContactedOutcome"/>
     [JsonProperty("merchant_contacted_outcome")]
     public string? MerchantContactedOutcome { get; set; }
 
@@ -18,6 +19,7 @@ public class Extensions
     public string? MerchantContactedTime { get; set; }
 
     /// <summary>The method used to contact the merchant.</summary>
+    /// <seealso cref="MerchantContactedMode"/>
     [JsonProperty("merchant_contacted_mode")]
     public string? MerchantContactedMode { get; set; }
 
@@ -38,6 +40,7 @@ public class Extensions
     public MerchandizeDisputeProperties? MerchandizeDisputeProperties { get; set; }
 
     /// <summary>The dispute source through which customer initiated the dispute.</summary>
+    /// <seealso cref="DisputeSource"/>
     [JsonProperty("reported_source")]
     public string? ReportedSource { get; set; }
 }

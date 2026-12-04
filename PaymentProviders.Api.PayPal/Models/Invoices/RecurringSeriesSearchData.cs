@@ -11,6 +11,7 @@ public class RecurringSeriesSearchData
     public string? SearchText { get; set; }
 
     /// <summary>Describes the set of fields on which the search will be performed. Note: If <c>search_fields</c> is provided with a single value 'ALL', the search will be performed across all the available fields in [search fields] (/recurring_series_free_text_search_fields.json).</summary>
+    /// <seealso cref="RecurringSeriesFreeTextSearchFields"/>
     [JsonProperty("search_fields")]
     public List<string>? SearchFields { get; set; }
 

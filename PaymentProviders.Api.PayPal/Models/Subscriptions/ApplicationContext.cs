@@ -17,11 +17,13 @@ public class ApplicationContext
     public string? Locale { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
+    /// <seealso cref="ApplicationContextShippingPreference"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 
     /// <summary>Configures the label name to <c>Continue</c> or <c>Subscribe Now</c> for subscription consent experience.</summary>
+    /// <seealso cref="ApplicationContextUserAction"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class PayoutItemDetail
 {
     /// <summary>The ID type that identifies the payment receiver.</summary>
+    /// <seealso cref="RecipientEnum"/>
     [JsonProperty("recipient_type")]
     public string? RecipientType { get; set; }
 
@@ -30,10 +31,12 @@ public class PayoutItemDetail
     public PayPalName? RecipientName { get; set; }
 
     /// <summary>The recipient wallet.</summary>
+    /// <seealso cref="RecipientWalletEnum"/>
     [JsonProperty("recipient_wallet")]
     public string? RecipientWallet { get; set; }
 
     /// <summary>The purpose of the transaction.</summary>
+    /// <seealso cref="PurposeEnum"/>
     [JsonProperty("purpose")]
     public string? Purpose { get; set; }
 }

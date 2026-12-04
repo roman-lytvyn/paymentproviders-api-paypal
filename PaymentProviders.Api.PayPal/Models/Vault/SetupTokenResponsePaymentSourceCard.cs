@@ -13,6 +13,7 @@ public class SetupTokenResponsePaymentSourceCard
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
+    /// <seealso cref="SetupTokenResponsePaymentSourceCardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
@@ -25,6 +26,7 @@ public class SetupTokenResponsePaymentSourceCard
     public SetupTokenResponsePaymentSourceCardBillingAddress? BillingAddress { get; set; }
 
     /// <summary>Card Verification status.</summary>
+    /// <seealso cref="CardVerificationStatus"/>
     [JsonProperty("verification_status")]
     public string? VerificationStatus { get; set; }
 
@@ -45,6 +47,7 @@ public class SetupTokenResponsePaymentSourceCard
     public BinDetails? BinDetails { get; set; }
 
     /// <summary>The payment card type.</summary>
+    /// <seealso cref="CardType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 }

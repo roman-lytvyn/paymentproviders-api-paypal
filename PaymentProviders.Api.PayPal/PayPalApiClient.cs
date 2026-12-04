@@ -9,7 +9,7 @@ namespace PaymentProviders.Api.PayPal;
 /// <see cref="PayPalResponse{T}"/> and never throws for API errors. The client signs in with the client ID and
 /// secret on its own and reuses the access token until it expires, so create it once and share it.
 /// </summary>
-public sealed partial class PayPalClient
+public sealed partial class PayPalApiClient
 {
 	/// <summary>Tokens for the browser.</summary>
 	public AuthenticationService Authentication { get; }
@@ -18,7 +18,7 @@ public sealed partial class PayPalClient
 	/// <param name="settings">Credentials and environment.</param>
 	/// <param name="logger">Receives every request and response, including the credentials.</param>
 	/// <param name="innerHandler">Handler that performs the requests; a new <see cref="HttpClientHandler"/> when omitted.</param>
-	public PayPalClient(PayPalApiSettings settings, IApiLogger? logger = null, HttpMessageHandler? innerHandler = null)
+	public PayPalApiClient(PayPalApiSettings settings, IApiLogger? logger = null, HttpMessageHandler? innerHandler = null)
 	{
 		if (settings == null)
 			throw new ArgumentNullException(nameof(settings));
@@ -43,7 +43,7 @@ public sealed partial class PayPalClient
 		CreateServices(transport);
 	}
 
-	/// <summary>Creates a client for the sandbox, or for the live environment when asked to.</summary>
-	public static PayPalClient Create(string clientId, string clientSecret, PayPalEnvironment environment = PayPalEnvironment.Sandbox) =>
-		new(new PayPalApiSettings { ClientId = clientId, ClientSecret = clientSecret, Environment = environment });
+	/// <summary>Creates a client with the default settings, which point at the sandbox.</summary>
+	public static PayPalApiClient Create(string clientId, string clientSecret) =>
+		new(new PayPalApiSettings { ClientId = clientId, ClientSecret = clientSecret });
 }

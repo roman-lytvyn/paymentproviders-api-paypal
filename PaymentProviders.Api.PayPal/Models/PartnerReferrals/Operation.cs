@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Operation
 {
     /// <summary>The operation to enable for the customer. To enable the collection of the API permissions that you require to integrate with the customer, specify <c>API_INTEGRATION</c>. <c>BANK_ADDITION</c> is supported only for the US.</summary>
+    /// <seealso cref="OperationOperationValue"/>
     [JsonProperty("operation")]
     public string? OperationValue { get; set; }
 

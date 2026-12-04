@@ -30,6 +30,7 @@ public class VenmoWalletResponse
     public AddressPortable? Address { get; set; }
 
     /// <summary>Merchant preference on how the buyer can navigate back to merchant website post approving the transaction on the Venmo App.</summary>
+    /// <seealso cref="VenmoWalletResponseReturnFlow"/>
     [JsonProperty("return_flow")]
     public string? ReturnFlow { get; set; }
 

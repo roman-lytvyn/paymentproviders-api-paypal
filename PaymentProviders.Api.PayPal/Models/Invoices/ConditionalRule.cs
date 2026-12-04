@@ -11,6 +11,7 @@ public class ConditionalRule
     public string? ConditionalRuleId { get; set; }
 
     /// <summary>The type of conditional rule applied to the invoice.</summary>
+    /// <seealso cref="ConditionalRuleType"/>
     [JsonProperty("conditional_rule_type")]
     public string? ConditionalRuleType { get; set; }
 
@@ -19,6 +20,7 @@ public class ConditionalRule
     public string? ConditionalRuleValue { get; set; }
 
     /// <summary>The value type that indicates how the conditional rule value is applied. Use <c>PERCENT</c> for a percentage-based discount or <c>AMOUNT</c> for an absolute currency value.</summary>
+    /// <seealso cref="ConditionalRuleValueType"/>
     [JsonProperty("conditional_rule_value_type")]
     public string? ConditionalRuleValueType { get; set; }
 

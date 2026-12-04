@@ -17,6 +17,7 @@ public class PersonPhoneDetail
     public string? ExtensionNumber { get; set; }
 
     /// <summary>The type of phone number provided. For example, home, work, or mobile.</summary>
+    /// <seealso cref="PhoneType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 }

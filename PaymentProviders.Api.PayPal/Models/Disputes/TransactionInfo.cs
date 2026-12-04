@@ -23,6 +23,7 @@ public class TransactionInfo
     public string? CreateTime { get; set; }
 
     /// <summary>The transaction status.</summary>
+    /// <seealso cref="TransactionInfoTransactionStatus"/>
     [JsonProperty("transaction_status")]
     public string? TransactionStatus { get; set; }
 

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RecurringPaymentTerm
 {
     /// <summary>The payment term. Payment can be due upon receipt, a specified date, or in a set number of days.</summary>
+    /// <seealso cref="PaymentTermType"/>
     [JsonProperty("term_type")]
     public string? TermType { get; set; }
 

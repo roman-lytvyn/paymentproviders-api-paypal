@@ -27,6 +27,7 @@ public class SearchData
     public string? InvoiceNumber { get; set; }
 
     /// <summary>An array of status values.</summary>
+    /// <seealso cref="InvoiceStatus"/>
     [JsonProperty("status")]
     public List<string>? Status { get; set; }
 

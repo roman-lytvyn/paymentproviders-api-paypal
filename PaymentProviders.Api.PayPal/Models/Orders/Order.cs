@@ -23,6 +23,7 @@ public class Order
     public PaymentSourceResponse? PaymentSource { get; set; }
 
     /// <summary>The intent to either capture payment immediately or authorize a payment for an order after order creation.</summary>
+    /// <seealso cref="CheckoutPaymentIntent"/>
     [JsonProperty("intent")]
     public string? Intent { get; set; }
 
@@ -39,6 +40,7 @@ public class Order
     public List<PurchaseUnit>? PurchaseUnits { get; set; }
 
     /// <summary>The order status.</summary>
+    /// <seealso cref="OrderStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

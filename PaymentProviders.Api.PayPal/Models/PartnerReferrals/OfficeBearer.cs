@@ -34,6 +34,7 @@ public class OfficeBearer
     public List<PersonDocument>? Documents { get; set; }
 
     /// <summary>The role of the office bearer in the company.</summary>
+    /// <seealso cref="OfficeBearerRole"/>
     [JsonProperty("role")]
     public string? Role { get; set; }
 }

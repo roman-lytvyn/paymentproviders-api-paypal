@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class BillingCycle
 {
     /// <summary>The tenure type of the billing cycle identifies if the billing cycle is a trial(free or discounted) or regular billing cycle.</summary>
+    /// <seealso cref="BillingCycleTenureType"/>
     [JsonProperty("tenure_type")]
     public string? TenureType { get; set; }
 

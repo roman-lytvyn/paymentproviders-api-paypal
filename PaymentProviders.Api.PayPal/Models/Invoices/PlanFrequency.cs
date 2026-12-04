@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class PlanFrequency
 {
     /// <summary>The time unit for the recurring invoice cycle interval. Used together with interval_count to determine the frequency of invoice generation.</summary>
+    /// <seealso cref="PlanFrequencyIntervalUnit"/>
     [JsonProperty("interval_unit")]
     public string? IntervalUnit { get; set; }
 

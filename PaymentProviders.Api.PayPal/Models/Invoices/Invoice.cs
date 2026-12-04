@@ -15,6 +15,7 @@ public class Invoice
     public string? ParentId { get; set; }
 
     /// <summary>The status of the invoice.</summary>
+    /// <seealso cref="InvoiceStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

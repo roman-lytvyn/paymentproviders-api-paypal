@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Identifier
 {
     /// <summary>The bank account ID type.</summary>
+    /// <seealso cref="IdentifierType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

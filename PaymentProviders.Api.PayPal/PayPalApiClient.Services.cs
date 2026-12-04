@@ -3,7 +3,7 @@ using PaymentProviders.Api.PayPal.Transport;
 
 namespace PaymentProviders.Api.PayPal;
 
-public sealed partial class PayPalClient
+public sealed partial class PayPalApiClient
 {
     /// <summary>Operations of the PayPal Orders API.</summary>
     public OrdersService Orders { get; private set; } = null!;

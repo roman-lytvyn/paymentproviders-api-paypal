@@ -11,6 +11,7 @@ public class ProductDetails
     public string? Description { get; set; }
 
     /// <summary>Indicates whether the product was, or was not, received or returned.</summary>
+    /// <seealso cref="ProductDetailsProductReceived"/>
     [JsonProperty("product_received")]
     public string? ProductReceived { get; set; }
 
@@ -23,6 +24,7 @@ public class ProductDetails
     public string? ExpectedDeliveryDate { get; set; }
 
     /// <summary>An array of sub-reasons for the product issue.</summary>
+    /// <seealso cref="SubReasons"/>
     [JsonProperty("sub_reasons")]
     public List<string>? SubReasons { get; set; }
 

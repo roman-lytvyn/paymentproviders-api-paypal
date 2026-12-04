@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class InvoicePolicyAndAgreementSetting
 {
     /// <summary>The field names for the policy and agreement details in the invoice.</summary>
+    /// <seealso cref="InvoicePolicyAndAgreementSettingsField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

@@ -10,14 +10,17 @@ public class OfferHistory
     public string? OfferTime { get; set; }
 
     /// <summary>The event-related actor.</summary>
+    /// <seealso cref="OfferHistoryActor"/>
     [JsonProperty("actor")]
     public string? Actor { get; set; }
 
     /// <summary>The type of the history event.</summary>
+    /// <seealso cref="OfferHistoryEventType"/>
     [JsonProperty("event_type")]
     public string? EventType { get; set; }
 
     /// <summary>The merchant-proposed offer type for the dispute.</summary>
+    /// <seealso cref="OfferType"/>
     [JsonProperty("offer_type")]
     public string? OfferType { get; set; }
 
@@ -30,6 +33,7 @@ public class OfferHistory
     public string? Notes { get; set; }
 
     /// <summary>The dispute life cycle stage during the offer event.</summary>
+    /// <seealso cref="DisputeLifecycleStage"/>
     [JsonProperty("dispute_life_cycle_stage")]
     public string? DisputeLifeCycleStage { get; set; }
 }

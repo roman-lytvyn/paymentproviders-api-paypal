@@ -14,6 +14,7 @@ public class VaultCardResponse
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
+    /// <seealso cref="VaultCardResponseBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
@@ -26,6 +27,7 @@ public class VaultCardResponse
     public CardResponseBillingAddress? BillingAddress { get; set; }
 
     /// <summary>Card Verification status.</summary>
+    /// <seealso cref="CardVerificationStatus"/>
     [JsonProperty("verification_status")]
     public string? VerificationStatus { get; set; }
 
@@ -46,6 +48,7 @@ public class VaultCardResponse
     public BinDetails? BinDetails { get; set; }
 
     /// <summary>The payment card type.</summary>
+    /// <seealso cref="CardType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

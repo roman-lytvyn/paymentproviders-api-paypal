@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Refund
 {
     /// <summary>The status of the refund.</summary>
+    /// <seealso cref="RefundStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

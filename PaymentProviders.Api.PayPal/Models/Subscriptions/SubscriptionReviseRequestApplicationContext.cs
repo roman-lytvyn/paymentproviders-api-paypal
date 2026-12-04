@@ -17,6 +17,7 @@ public class SubscriptionReviseRequestApplicationContext
     public string? Locale { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
+    /// <seealso cref="SubscriptionReviseRequestApplicationContextShippingPreference"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }

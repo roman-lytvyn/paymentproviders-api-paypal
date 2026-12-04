@@ -6,14 +6,17 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CardStoredCredential
 {
     /// <summary>The person or party who initiated or triggered the payment.</summary>
+    /// <seealso cref="PaymentInitiator"/>
     [JsonProperty("payment_initiator")]
     public string? PaymentInitiator { get; set; }
 
     /// <summary>Indicates the type of the stored payment_source payment.</summary>
+    /// <seealso cref="StoredPaymentSourcePaymentType"/>
     [JsonProperty("payment_type")]
     public string? PaymentType { get; set; }
 
     /// <summary>Indicates if this is a <c>first</c> or <c>subsequent</c> payment using a stored payment source (also referred to as stored credential or card on file).</summary>
+    /// <seealso cref="StoredPaymentSourceUsageType"/>
     [JsonProperty("usage")]
     public string? Usage { get; set; }
 

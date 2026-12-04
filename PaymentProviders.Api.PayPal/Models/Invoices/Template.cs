@@ -31,6 +31,7 @@ public class Template
     public TemplateSettings? Settings { get; set; }
 
     /// <summary>The unit of measure for the template. Value is quantity, hours, or amount.</summary>
+    /// <seealso cref="UnitOfMeasure"/>
     [JsonProperty("unit_of_measure")]
     public string? UnitOfMeasure { get; set; }
 

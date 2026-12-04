@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Patch
 {
     /// <summary>The operation.</summary>
+    /// <seealso cref="PatchOp"/>
     [JsonProperty("op")]
     public string? Op { get; set; }
 

@@ -6,10 +6,12 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class ThreeDSecureAuthenticationResponse
 {
     /// <summary>The outcome of the issuer's authentication.</summary>
+    /// <seealso cref="ParesStatus"/>
     [JsonProperty("authentication_status")]
     public string? AuthenticationStatus { get; set; }
 
     /// <summary>Status of authentication eligibility.</summary>
+    /// <seealso cref="Enrolled"/>
     [JsonProperty("enrollment_status")]
     public string? EnrollmentStatus { get; set; }
 

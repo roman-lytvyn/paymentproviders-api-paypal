@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CallbackConfiguration
 {
     /// <summary>An array of callback events merchant can subscribe to for the corresponding callback url.</summary>
+    /// <seealso cref="CallbackConfigurationCallbackEvents"/>
     [JsonProperty("callback_events")]
     public List<string>? CallbackEvents { get; set; }
 

@@ -38,6 +38,7 @@ public class InvoiceItem
     public Discount? Discount { get; set; }
 
     /// <summary>The unit of measure for the invoiced item. For <c>AMOUNT</c> the <c>unit_amount</c> and <c>quantity</c> are not shown on the invoice. Note: If your specify different <c>unit_of_measure</c> values for the same invoice, the invoice uses the first value.</summary>
+    /// <seealso cref="UnitOfMeasure"/>
     [JsonProperty("unit_of_measure")]
     public string? UnitOfMeasure { get; set; }
 }

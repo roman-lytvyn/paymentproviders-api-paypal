@@ -10,6 +10,7 @@ public class ReturnDetails
     public string? ReturnTime { get; set; }
 
     /// <summary>The method that the customer used to return the product.</summary>
+    /// <seealso cref="ReturnDetailsMode"/>
     [JsonProperty("mode")]
     public string? Mode { get; set; }
 

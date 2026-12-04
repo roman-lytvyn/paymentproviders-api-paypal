@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class OrderRequest
 {
     /// <summary>The intent to either capture payment immediately or authorize a payment for an order after order creation.</summary>
+    /// <seealso cref="CheckoutPaymentIntent"/>
     [JsonProperty("intent")]
     public string? Intent { get; set; }
 

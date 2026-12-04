@@ -42,6 +42,7 @@ public class Metadata
     public string? LastSentBy { get; set; }
 
     /// <summary>The flow variation that created this invoice.</summary>
+    /// <seealso cref="InvoiceCreationFlow"/>
     [JsonProperty("created_by_flow")]
     public string? CreatedByFlow { get; set; }
 

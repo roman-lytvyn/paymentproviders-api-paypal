@@ -22,10 +22,12 @@ public class GooglePayCard
     public string? LastDigits { get; set; }
 
     /// <summary>The payment card type.</summary>
+    /// <seealso cref="CardType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
+    /// <seealso cref="GooglePayCardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

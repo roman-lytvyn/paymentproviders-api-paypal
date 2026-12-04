@@ -7,10 +7,12 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class FindEligibleMethodsRequestPreferencesPaymentSourceConstraint
 {
     /// <summary>Constraint type defines whether given payment sources needs to be included or excluded.</summary>
+    /// <seealso cref="FindEligibleMethodsRequestPreferencesPaymentSourceConstraintConstraintType"/>
     [JsonProperty("constraint_type")]
     public string? ConstraintType { get; set; }
 
     /// <summary>Set of unique payment methods that will be included/excluded for eligibility assessment.</summary>
+    /// <seealso cref="FindEligibleMethodsRequestPreferencesPaymentSourceConstraintPaymentSources"/>
     [JsonProperty("payment_sources")]
     public List<string>? PaymentSources { get; set; }
 }

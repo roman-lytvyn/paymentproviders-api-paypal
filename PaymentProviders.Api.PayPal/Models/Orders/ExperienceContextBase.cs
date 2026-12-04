@@ -14,6 +14,7 @@ public class ExperienceContextBase
     public string? Locale { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
+    /// <seealso cref="ExperienceContextBaseShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 

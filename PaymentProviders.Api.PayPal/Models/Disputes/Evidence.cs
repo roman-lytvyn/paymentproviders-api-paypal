@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Evidence
 {
     /// <summary>The evidence type.</summary>
+    /// <seealso cref="EvidenceType"/>
     [JsonProperty("evidence_type")]
     public string? EvidenceType { get; set; }
 
@@ -23,6 +24,7 @@ public class Evidence
     public string? Notes { get; set; }
 
     /// <summary>The source of the evidence.</summary>
+    /// <seealso cref="EvidenceSource"/>
     [JsonProperty("source")]
     public string? Source { get; set; }
 
@@ -35,6 +37,7 @@ public class Evidence
     public string? ItemId { get; set; }
 
     /// <summary>The item type for which the evidence is requested or submitted.</summary>
+    /// <seealso cref="ItemType"/>
     [JsonProperty("item_type")]
     public string? ItemType { get; set; }
 
@@ -43,6 +46,7 @@ public class Evidence
     public ActionInfo? ActionInfo { get; set; }
 
     /// <summary>The dispute life cycle stage for the evidence.</summary>
+    /// <seealso cref="DisputeLifecycleStage"/>
     [JsonProperty("dispute_life_cycle_stage")]
     public string? DisputeLifeCycleStage { get; set; }
 }

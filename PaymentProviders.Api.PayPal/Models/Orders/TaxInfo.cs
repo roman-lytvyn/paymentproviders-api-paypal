@@ -10,6 +10,7 @@ public class TaxInfo
     public string? TaxId { get; set; }
 
     /// <summary>The customer's tax ID type.</summary>
+    /// <seealso cref="TaxInfoTaxIdType"/>
     [JsonProperty("tax_id_type")]
     public string? TaxIdType { get; set; }
 }

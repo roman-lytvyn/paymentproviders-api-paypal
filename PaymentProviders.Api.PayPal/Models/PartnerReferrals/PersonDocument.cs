@@ -42,6 +42,7 @@ public class PersonDocument
     public List<LinkDescription>? Links { get; set; }
 
     /// <summary>The actual type of the document. It could be <c>ID_CARD</c>, <c>PASSPORT</c>, etc.</summary>
+    /// <seealso cref="PersonDocumentType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 }

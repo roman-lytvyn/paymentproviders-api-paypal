@@ -42,6 +42,7 @@ public class BusinessDocument
     public List<LinkDescription>? Links { get; set; }
 
     /// <summary>The actual type of the document.</summary>
+    /// <seealso cref="BusinessDocumentType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 }

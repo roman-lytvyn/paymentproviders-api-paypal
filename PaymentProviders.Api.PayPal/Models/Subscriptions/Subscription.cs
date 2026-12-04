@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Subscription
 {
     /// <summary>The status of the subscription.</summary>
+    /// <seealso cref="SubscriptionStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

@@ -15,6 +15,7 @@ public class Bank
     public string? AccountNumber { get; set; }
 
     /// <summary>The type of bank account.</summary>
+    /// <seealso cref="BankAccountType"/>
     [JsonProperty("account_type")]
     public string? AccountType { get; set; }
 

@@ -15,6 +15,7 @@ public class SetupTokenResponse
     public SetupTokenResponseCustomer? Customer { get; set; }
 
     /// <summary>The status of the payment token.</summary>
+    /// <seealso cref="PaymentTokenStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

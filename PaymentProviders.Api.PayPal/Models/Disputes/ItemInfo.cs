@@ -26,6 +26,7 @@ public class ItemInfo
     public string? PartnerTransactionId { get; set; }
 
     /// <summary>The reason for the item-level dispute. For information about the required information for each dispute reason and associated evidence type, see dispute reasons.</summary>
+    /// <seealso cref="DisputeReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 
@@ -38,6 +39,7 @@ public class ItemInfo
     public string? Notes { get; set; }
 
     /// <summary>The type of the item which has the issue.</summary>
+    /// <seealso cref="ItemType"/>
     [JsonProperty("item_type")]
     public string? ItemType { get; set; }
 

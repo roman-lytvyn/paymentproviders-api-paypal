@@ -14,6 +14,7 @@ public class BlikExperienceContext
     public string? Locale { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
+    /// <seealso cref="BlikExperienceContextShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 

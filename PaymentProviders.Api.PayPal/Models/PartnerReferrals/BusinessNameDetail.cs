@@ -9,6 +9,7 @@ public class BusinessNameDetail
     public string? BusinessName { get; set; }
 
     /// <summary>The type of business name. For example, trading name.</summary>
+    /// <seealso cref="BusinessNameType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 }

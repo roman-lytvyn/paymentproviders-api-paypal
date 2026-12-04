@@ -18,6 +18,7 @@ public class CancellationDetails
     public bool? Cancelled { get; set; }
 
     /// <summary>Indicates the mode used for order cancellation.</summary>
+    /// <seealso cref="CancellationDetailsCancellationMode"/>
     [JsonProperty("cancellation_mode")]
     public string? CancellationMode { get; set; }
 }

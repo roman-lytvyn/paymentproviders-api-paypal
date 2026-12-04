@@ -15,6 +15,7 @@ public class SubscriptionPricingScheme
     public Money? FixedPrice { get; set; }
 
     /// <summary>The pricing model for tiered plan. The <c>tiers</c> parameter is required.</summary>
+    /// <seealso cref="SubscriptionPricingSchemePricingModel"/>
     [JsonProperty("pricing_model")]
     public string? PricingModel { get; set; }
 

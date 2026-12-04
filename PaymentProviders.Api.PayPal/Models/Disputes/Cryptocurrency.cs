@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Cryptocurrency
 {
     /// <summary>The cryptocurrency symbol or code ticker options. Assigned by liquidity providers and exchanges.</summary>
+    /// <seealso cref="CryptocurrencySymbol"/>
     [JsonProperty("asset_symbol")]
     public string? AssetSymbol { get; set; }
 

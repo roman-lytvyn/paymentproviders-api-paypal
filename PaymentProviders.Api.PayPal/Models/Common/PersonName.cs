@@ -30,6 +30,7 @@ public class PersonName
     public string? FullName { get; set; }
 
     /// <summary>The orthography type based on the ISO 15924 names for scripts. Scipts are chosen based on most widely used writing systems.</summary>
+    /// <seealso cref="Orthography"/>
     [JsonProperty("orthography")]
     public string? Orthography { get; set; }
 

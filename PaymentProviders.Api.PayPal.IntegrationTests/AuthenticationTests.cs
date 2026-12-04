@@ -26,7 +26,7 @@ public class AuthenticationTests : TestsBase
 	[Test]
 	public async Task WrongCredentialsAreAnError()
 	{
-		var result = await PayPalClient.Create("wrong", "wrong").Orders.GetAsync("MISSING-ORDER");
+		var result = await PayPalApiClient.Create("wrong", "wrong").Orders.GetAsync("MISSING-ORDER");
 
 		Assert.That(result.IsSuccess, Is.False);
 		Assert.That(result.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized), Describe(result));

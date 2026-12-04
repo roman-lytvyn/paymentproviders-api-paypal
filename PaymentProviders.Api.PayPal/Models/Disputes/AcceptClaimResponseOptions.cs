@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class AcceptClaimResponseOptions
 {
     /// <summary>The types of refund the merchant can provide the customer.</summary>
+    /// <seealso cref="AcceptClaimType"/>
     [JsonProperty("accept_claim_types")]
     public List<string>? AcceptClaimTypes { get; set; }
 }

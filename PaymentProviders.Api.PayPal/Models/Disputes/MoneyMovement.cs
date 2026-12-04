@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class MoneyMovement
 {
     /// <summary>The affected party in the money movement.</summary>
+    /// <seealso cref="MoneyMovementAffectedParty"/>
     [JsonProperty("affected_party")]
     public string? AffectedParty { get; set; }
 
@@ -22,10 +23,12 @@ public class MoneyMovement
     public string? InitiatedTime { get; set; }
 
     /// <summary>The type of the money movement.</summary>
+    /// <seealso cref="MoneyMovementType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     /// <summary>The reason for the money movement.</summary>
+    /// <seealso cref="MoneyMovementReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 }

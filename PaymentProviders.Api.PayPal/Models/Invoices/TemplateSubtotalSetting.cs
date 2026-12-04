@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TemplateSubtotalSetting
 {
     /// <summary>The field name in <c>template_data</c> for which to map corresponding display preferences.</summary>
+    /// <seealso cref="TemplateSubtotalField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

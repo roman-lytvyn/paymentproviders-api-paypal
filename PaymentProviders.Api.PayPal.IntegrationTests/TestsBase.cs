@@ -6,17 +6,17 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 /// </summary>
 public abstract class TestsBase
 {
-	private PayPalClient? _client;
+	private PayPalApiClient? _client;
 
 	/// <summary>A sandbox client with the configured credentials.</summary>
-	protected PayPalClient Client
+	protected PayPalApiClient Client
 	{
 		get
 		{
 			var credentials = PayPalTestConfig.Credentials;
 			if (credentials == null)
 				Assert.Ignore("Set PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET (or put them into key.txt) to sandbox credentials to run the integration tests.");
-			return _client ??= PayPalClient.Create(credentials!.Value.ClientId, credentials.Value.ClientSecret);
+			return _client ??= PayPalApiClient.Create(credentials!.Value.ClientId, credentials.Value.ClientSecret);
 		}
 	}
 

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class OverridePaymentMethodRule
 {
     /// <summary>The type of rule that can be applied to a payment method configured via payment method overrides object on an invoice. Each rule controls how a payment method behaves based on the invoice total. System-defined threshold limits by payment method: PAY_BY_BANK - $1000</summary>
+    /// <seealso cref="OverridePaymentMethodRuleType"/>
     [JsonProperty("rule_type")]
     public string? RuleType { get; set; }
 

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TemplateItemSetting
 {
     /// <summary>The field name in <c>template_data</c> for which to map corresponding display preferences.</summary>
+    /// <seealso cref="TemplateItemField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

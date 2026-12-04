@@ -6,10 +6,12 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class DisputeOutcome
 {
     /// <summary>The outcome of a resolved dispute.</summary>
+    /// <seealso cref="DisputeOutcomeCode"/>
     [JsonProperty("outcome_code")]
     public string? OutcomeCode { get; set; }
 
     /// <summary>The justification for the adjudication outcome.</summary>
+    /// <seealso cref="AdjudicationReason"/>
     [JsonProperty("outcome_reason")]
     public string? OutcomeReason { get; set; }
 

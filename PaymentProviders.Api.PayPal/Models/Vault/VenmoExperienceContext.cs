@@ -11,15 +11,18 @@ public class VenmoExperienceContext
     public string? BrandName { get; set; }
 
     /// <summary>The shipping preference. This only applies to PayPal payment source.</summary>
+    /// <seealso cref="VenmoExperienceContextShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 
     /// <summary>DEPRECATED. Vault Instruction on action to be performed after a successful payer approval.</summary>
+    /// <seealso cref="VaultInstruction"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("vault_instruction")]
     public string? VaultInstruction { get; set; }
 
     /// <summary>User Action on action to be performed after a successful payer approval.</summary>
+    /// <seealso cref="UserAction"/>
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }
 }

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Adjudication
 {
     /// <summary>The type of adjudication.</summary>
+    /// <seealso cref="AdjudicationType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
@@ -14,10 +15,12 @@ public class Adjudication
     public string? AdjudicationTime { get; set; }
 
     /// <summary>The reason for the adjudication type.</summary>
+    /// <seealso cref="AdjudicationReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 
     /// <summary>The dispute life cycle stage during the adjudication.</summary>
+    /// <seealso cref="DisputeLifecycleStage"/>
     [JsonProperty("dispute_life_cycle_stage")]
     public string? DisputeLifeCycleStage { get; set; }
 }

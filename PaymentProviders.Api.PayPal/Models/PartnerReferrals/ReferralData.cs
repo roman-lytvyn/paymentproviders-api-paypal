@@ -39,10 +39,12 @@ public class ReferralData
     public List<Operation>? Operations { get; set; }
 
     /// <summary>An array of PayPal products to which the partner wants to onboard the customer.</summary>
+    /// <seealso cref="ReferralDataProducts"/>
     [JsonProperty("products")]
     public List<string>? Products { get; set; }
 
     /// <summary>An array of capabilities which the partner wants to enable for the selected products. Supported only when products are specified.</summary>
+    /// <seealso cref="Capabilities"/>
     [JsonProperty("capabilities")]
     public List<string>? Capabilities { get; set; }
 

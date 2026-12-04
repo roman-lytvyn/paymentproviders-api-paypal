@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class PaymentDetail
 {
     /// <summary>The payment type in an invoicing flow which can be PayPal or an external cash or check payment.</summary>
+    /// <seealso cref="PaymentType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 
@@ -22,6 +23,7 @@ public class PaymentDetail
     public string? PaymentDateTime { get; set; }
 
     /// <summary>The payment mode or method through which the invoicer can accept the payments.</summary>
+    /// <seealso cref="PaymentDetailMethod"/>
     [JsonProperty("method")]
     public string? Method { get; set; }
 

@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class PhoneWithType
 {
     /// <summary>The phone type.</summary>
+    /// <seealso cref="PhoneType"/>
     [JsonProperty("phone_type")]
     public string? PhoneType { get; set; }
 

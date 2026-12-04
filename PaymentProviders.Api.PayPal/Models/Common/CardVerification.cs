@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CardVerification
 {
     /// <summary>The method used for card verification.</summary>
+    /// <seealso cref="CardVerificationMethod"/>
     [JsonProperty("method")]
     public string? Method { get; set; }
 }

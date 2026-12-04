@@ -147,8 +147,8 @@ public class AuthenticationTests
 	[Test]
 	public void CredentialsAreRequired()
 	{
-		Assert.Throws<ArgumentException>(() => PayPalClient.Create("", "secret"));
-		Assert.Throws<ArgumentException>(() => PayPalClient.Create("id", " "));
+		Assert.Throws<ArgumentException>(() => PayPalApiClient.Create("", "secret"));
+		Assert.Throws<ArgumentException>(() => PayPalApiClient.Create("id", " "));
 	}
 
 	[Test]

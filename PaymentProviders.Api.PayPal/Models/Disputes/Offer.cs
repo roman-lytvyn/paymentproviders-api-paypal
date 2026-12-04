@@ -15,6 +15,7 @@ public class Offer
     public Money? SellerOfferedAmount { get; set; }
 
     /// <summary>The merchant-proposed offer type for the dispute.</summary>
+    /// <seealso cref="OfferType"/>
     [JsonProperty("offer_type")]
     public string? OfferType { get; set; }
 

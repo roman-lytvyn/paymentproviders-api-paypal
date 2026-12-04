@@ -11,6 +11,7 @@ public class RecurringSeriesSearchFilters
     public string? CurrencyCode { get; set; }
 
     /// <summary>An array of recurring invoice series status.</summary>
+    /// <seealso cref="RecurringStatus"/>
     [JsonProperty("status")]
     public List<string>? Status { get; set; }
 

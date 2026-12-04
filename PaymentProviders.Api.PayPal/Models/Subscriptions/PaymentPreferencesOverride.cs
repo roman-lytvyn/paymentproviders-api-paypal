@@ -14,6 +14,7 @@ public class PaymentPreferencesOverride
     public Money? SetupFee { get; set; }
 
     /// <summary>The action to take on the subscription if the initial payment for the setup fails.</summary>
+    /// <seealso cref="PaymentPreferencesOverrideSetupFeeFailureAction"/>
     [JsonProperty("setup_fee_failure_action")]
     public string? SetupFeeFailureAction { get; set; }
 

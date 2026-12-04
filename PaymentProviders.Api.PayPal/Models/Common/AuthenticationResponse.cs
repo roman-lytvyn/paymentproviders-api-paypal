@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class AuthenticationResponse
 {
     /// <summary>Liability shift indicator. The outcome of the issuer's authentication.</summary>
+    /// <seealso cref="LiabilityShift"/>
     [JsonProperty("liability_shift")]
     public string? LiabilityShift { get; set; }
 
