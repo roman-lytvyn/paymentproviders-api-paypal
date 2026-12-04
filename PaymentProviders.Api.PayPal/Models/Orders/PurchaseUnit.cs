@@ -57,4 +57,8 @@ public class PurchaseUnit
     /// <summary>The comprehensive history of payments for the purchase unit.</summary>
     [JsonProperty("payments")]
     public PaymentCollection? Payments { get; set; }
+
+    /// <summary>The error reason code and description that are the reason for the most recent order decline.</summary>
+    [JsonProperty("most_recent_errors")]
+    public List<object>? MostRecentErrors { get; set; }
 }

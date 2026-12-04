@@ -1,4 +1,5 @@
 using System.Reflection;
+using PaymentProviders.Api.PayPal.Services;
 
 namespace PaymentProviders.Api.PayPal.UnitTests;
 
@@ -7,6 +8,7 @@ public class AllOperationsTests
 {
 	private static IEnumerable<TestCaseData> Operations() =>
 		from property in typeof(PayPalClient).GetProperties()
+		where property.PropertyType != typeof(AuthenticationService) // signs in differently, see AuthenticationTests
 		from method in property.PropertyType.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
 		where typeof(Task).IsAssignableFrom(method.ReturnType)
 		select new TestCaseData(property, method).SetName($"{property.Name}.{method.Name}");

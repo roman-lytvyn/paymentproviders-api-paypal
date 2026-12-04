@@ -116,6 +116,35 @@ public class AuthenticationTests
 	}
 
 	[Test]
+	public async Task AClientTokenIsRequestedWithTheCredentials()
+	{
+		var stub = new StubHandler();
+
+		var result = await stub.Client().Authentication.GenerateClientTokenAsync(new[] { "example.com", "shop.example.com" },
+			new PayPalRequestOptions { AccessToken = "user-token" });
+
+		Assert.That(result.Value!.AccessToken, Is.EqualTo("token-1"));
+		Assert.That(stub.TokenRequests, Has.Count.EqualTo(1));
+		Assert.That(stub.TokenRequests[0].Headers.GetValues("Authorization"),
+			Is.EqualTo(new[] { "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes("client-id:client-secret")) }));
+		Assert.That(stub.TokenBodies[0],
+			Is.EqualTo("grant_type=client_credentials&response_type=client_token&domains%5B%5D=example.com%2Cshop.example.com"));
+	}
+
+	[TestCase(null, "grant_type=client_credentials&response_type=id_token")]
+	[TestCase("CUSTOMER-1", "grant_type=client_credentials&response_type=id_token&target_customer_id=CUSTOMER-1")]
+	public async Task AnIdTokenIsRequestedForAPayer(string? customerId, string body)
+	{
+		var stub = new StubHandler { Token = () => StubHandler.Json(HttpStatusCode.OK, "{\"access_token\":\"a\",\"id_token\":\"i\",\"expires_in\":900}") };
+
+		var result = await stub.Client().Authentication.GenerateIdTokenAsync(customerId);
+
+		Assert.That(result.Value!.IdToken, Is.EqualTo("i"));
+		Assert.That(result.Value.ExpiresIn, Is.EqualTo(900));
+		Assert.That(stub.TokenBodies, Is.EqualTo(new[] { body }));
+	}
+
+	[Test]
 	public void CredentialsAreRequired()
 	{
 		Assert.Throws<ArgumentException>(() => PayPalClient.Create("", "secret"));

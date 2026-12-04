@@ -1,4 +1,5 @@
 using PaymentProviders.Api.Core;
+using PaymentProviders.Api.PayPal.Services;
 using PaymentProviders.Api.PayPal.Transport;
 
 namespace PaymentProviders.Api.PayPal;
@@ -10,6 +11,9 @@ namespace PaymentProviders.Api.PayPal;
 /// </summary>
 public sealed partial class PayPalClient
 {
+	/// <summary>Tokens for the browser.</summary>
+	public AuthenticationService Authentication { get; }
+
 	/// <summary>Creates the client.</summary>
 	/// <param name="settings">Credentials and environment.</param>
 	/// <param name="logger">Receives every request and response, including the credentials.</param>
@@ -34,7 +38,9 @@ public sealed partial class PayPalClient
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
 
-		CreateServices(new PayPalTransport(settings, httpClient));
+		var transport = new PayPalTransport(settings, httpClient);
+		Authentication = new AuthenticationService(transport);
+		CreateServices(transport);
 	}
 
 	/// <summary>Creates a client for the sandbox, or for the live environment when asked to.</summary>

@@ -23,9 +23,13 @@ internal sealed class PayPalAuthHandler : DelegatingHandler
 
 	public PayPalAuthHandler(string clientId, string clientSecret, Uri baseAddress, HttpMessageHandler innerHandler) : base(innerHandler)
 	{
-		_credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(clientId + ":" + clientSecret));
+		_credentials = BasicCredentials(clientId, clientSecret);
 		_tokenUri = new Uri(baseAddress, "/v1/oauth2/token");
 	}
+
+	/// <summary>The client ID and secret as the value of a <c>Basic</c> authorization header.</summary>
+	public static string BasicCredentials(string clientId, string clientSecret) =>
+		Convert.ToBase64String(Encoding.UTF8.GetBytes(clientId + ":" + clientSecret));
 
 	protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 	{

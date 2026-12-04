@@ -6,6 +6,24 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 public class AuthenticationTests : TestsBase
 {
 	[Test]
+	public async Task AClientTokenForTheBrowserIsIssued()
+	{
+		var result = await Client.Authentication.GenerateClientTokenAsync(new[] { "example.com" });
+
+		Assert.That(result.IsSuccess, Is.True, Describe(result));
+		Assert.That(result.Value!.AccessToken, Is.Not.Null.And.Not.Empty);
+	}
+
+	[Test]
+	public async Task AnIdTokenForAPayerIsIssued()
+	{
+		var result = await Client.Authentication.GenerateIdTokenAsync();
+
+		Assert.That(result.IsSuccess, Is.True, Describe(result));
+		Assert.That(result.Value!.IdToken, Is.Not.Null.And.Not.Empty);
+	}
+
+	[Test]
 	public async Task WrongCredentialsAreAnError()
 	{
 		var result = await PayPalClient.Create("wrong", "wrong").Orders.GetAsync("MISSING-ORDER");

@@ -53,6 +53,10 @@ internal sealed partial class PayPalTransport
 		return headers;
 	}
 
+	/// <summary>The authorization of a call signed with the client ID and secret instead of an access token.</summary>
+	public AuthenticationHeaderValue AppCredentials() =>
+		new("Basic", PayPalAuthHandler.BasicCredentials(_settings.ClientId, _settings.ClientSecret));
+
 	public async Task<PayPalResponse<T>> SendAsync<T>(Task<ApiResponse<T>> call)
 	{
 		using var response = await call.ConfigureAwait(false);
@@ -88,7 +92,8 @@ internal sealed partial class PayPalTransport
 	{
 		using (request)
 		{
-			foreach (var header in Headers(requestOptions))
+			// A header the request already carries is kept.
+			foreach (var header in Headers(requestOptions).Where(header => !request.Headers.Contains(header.Key)))
 				request.Headers.TryAddWithoutValidation(header.Key, header.Value);
 
 			using var response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false);
