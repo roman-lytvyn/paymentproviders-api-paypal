@@ -1,93 +1,240 @@
-# paypal
+# PayPal API client for .NET
 
-PaymentProviders.Api.PayPal: .NET client for the PayPal REST API, built on PaymentProviders.Api.Core.
+[![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
+[![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/paypal/-/blob/main/LICENSE)
 
-## Getting started
+A typed client for the [PayPal REST API](https://developer.paypal.com/api/rest/): orders and payments, saved payment
+methods, subscriptions, invoices, disputes, payouts, reports and webhooks.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.lytvyn.org/payments/api/paypal.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.lytvyn.org/payments/api/paypal/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Signs in for you.** Give it the client ID and secret; it gets the access token and renews it.
+- **No exceptions for API errors.** Every call returns a response that holds either the result or PayPal's error.
+- **Runs almost anywhere.** Targets `netstandard2.0` and `net10.0`.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```shell
+dotnet add package PaymentProviders.Api.PayPal
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Quick start
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Create an app on the [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/applications), take its
+client ID and secret, then create an order:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```csharp
+using PaymentProviders.Api.PayPal;
+using PaymentProviders.Api.PayPal.Models;
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+var paypal = PayPalApiClient.Create(clientId, clientSecret);
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+var order = await paypal.Orders.CreateAsync(new OrderRequest
+{
+    Intent = CheckoutPaymentIntent.Capture,
+    PurchaseUnits = new List<PurchaseUnitRequest>
+    {
+        new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+    }
+});
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+if (order.IsSuccess)
+    Console.WriteLine($"Send the buyer to {order.Value!.Links!.First(link => link.Rel == "approve").Href}");
+```
+
+The client uses the PayPal sandbox. For real payments ask for the live environment:
+
+```csharp
+var paypal = PayPalApiClient.Create(clientId, clientSecret, PayPalEnvironment.Live);
+```
+
+## Common tasks
+
+### Take the money after the buyer approves
+
+```csharp
+var captured = await paypal.Orders.CaptureAsync(orderId);
+
+if (captured.Value?.Status == OrderStatus.Completed)
+    Console.WriteLine("Paid");
+```
+
+Known values such as `OrderStatus.Completed` come as constants. The properties stay strings, so a value PayPal adds
+later still reaches you.
+
+### Bring the buyer back to your site
+
+Give the return addresses with the order. The link to send the buyer to is then called `payer-action`, and PayPal
+asks for a request ID:
+
+```csharp
+var order = await paypal.Orders.CreateAsync(new OrderRequest
+{
+    Intent = CheckoutPaymentIntent.Capture,
+    PurchaseUnits = new List<PurchaseUnitRequest>
+    {
+        new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+    },
+    PaymentSource = new PaymentSource
+    {
+        Paypal = new PaypalWallet
+        {
+            ExperienceContext = new PaypalWalletExperienceContext
+            {
+                ReturnUrl = "https://example.com/thank-you",
+                CancelUrl = "https://example.com/cart"
+            }
+        }
+    }
+}, new PayPalRequestOptions { RequestId = $"order-{orderNumber}" });
+```
+
+### Get a token for the browser
+
+```csharp
+var token = await paypal.Authentication.GenerateClientTokenAsync();
+
+var clientToken = token.Value?.AccessToken; // initialize PayPal's JavaScript SDK v6 with it
+```
+
+### Refund a payment safely
+
+A request ID makes a repeated request return the first refund instead of paying twice:
+
+```csharp
+var refund = await paypal.Captures.RefundAsync(
+    captureId,
+    new RefundRequest { Amount = new Money { CurrencyCode = "EUR", Value = "5.00" } }, // leave Amount out to refund everything
+    new PayPalRequestOptions { RequestId = $"refund-{orderNumber}" });
+```
+
+### Look at open disputes
+
+```csharp
+var disputes = await paypal.Disputes.ListAsync();
+
+foreach (var dispute in disputes.Value?.Items ?? [])
+    Console.WriteLine($"{dispute.DisputeId}: {dispute.Reason} {dispute.Status}");
+```
+
+### Attach a document to a dispute
+
+```csharp
+using var file = File.OpenRead("delivery-proof.pdf");
+
+var result = await paypal.Disputes.ProvideEvidenceAsync(disputeId, files: [new PayPalFile(file, "delivery-proof.pdf")]);
+```
+
+## Handling responses
+
+Calls return `PayPalResponse<T>`, or `PayPalResponse` when PayPal sends nothing back.
+
+| Member | Meaning |
+|---|---|
+| `IsSuccess` | `true` when PayPal accepted the request |
+| `StatusCode` | HTTP status code of the answer |
+| `Value` | the result, `null` when the call failed |
+| `Error` | what PayPal reported, `null` when the call succeeded |
+| `DebugId` | id of the request, to quote to PayPal support |
+
+```csharp
+var response = await paypal.Orders.GetAsync(orderId);
+
+if (!response.IsSuccess)
+    Console.WriteLine($"{response.StatusCode}: {response.Error?.Name} {response.Error?.Message} ({response.DebugId})");
+```
+
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var order = await paypal.Orders.GetAsync(orderId, cancellationToken: timeout.Token);
+```
+
+The request timeout is a setting. The third argument of the constructor takes your own
+`HttpMessageHandler`, for example for a proxy:
+
+```csharp
+var paypal = new PayPalApiClient(new PayPalApiSettings
+{
+    ClientId = clientId,
+    ClientSecret = clientSecret,
+    Environment = PayPalEnvironment.Live,
+    Timeout = TimeSpan.FromSeconds(30)
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
+## Webhooks
+
+Check the signature on the **raw** request body before trusting a notification. Create the verifier once and reuse it:
+
+```csharp
+var verifier = new PayPalWebhookVerifier();
+
+app.MapPost("/paypal/events", async (HttpRequest request) =>
+{
+    using var reader = new StreamReader(request.Body);
+    var body = await reader.ReadToEndAsync();
+
+    var headers = PayPalWebhookHeaders.From(name => request.Headers[name]);
+    if (!await verifier.VerifyAsync(headers, webhookId, body))
+        return Results.BadRequest();
+
+    // handle the notification in body
+    return Results.Ok();
+});
+```
+
+`webhookId` is the ID PayPal shows for your webhook. To let PayPal check the signature instead, call
+`paypal.Webhooks.VerifySignatureAsync(headers, webhookId, body)`.
+
+## Logging
+
+Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
+to see every request and response:
+
+```csharp
+using PaymentProviders.Api.Core;
+
+public class ConsoleApiLogger : IApiLogger
+{
+    public Task LogAsync(ApiLogItem item)
+    {
+        Console.WriteLine($"{item.Request?.Method} {item.Request?.Uri} -> {(int?)item.Response?.StatusCode} in {item.Duration.TotalMilliseconds:F0} ms");
+        return Task.CompletedTask;
+    }
+}
+```
+
+```csharp
+var paypal = new PayPalApiClient(new PayPalApiSettings { ClientId = clientId, ClientSecret = clientSecret }, new ConsoleApiLogger());
+```
+
+> **Careful:** headers and bodies contain your client secret, access tokens and personal data. Do not write them to
+> logs as they are.
+
+## Running the tests
+
+The unit tests need no PayPal account:
+
+```
+dotnet test PaymentProviders.Api.PayPal.UnitTests
+```
+
+The integration tests call the PayPal sandbox. Put the client ID and secret of a sandbox app into the
+`PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` environment variables (or on two lines of a `key.txt` file in the
+integration test project) and run:
+
+```
+dotnet test PaymentProviders.Api.PayPal.IntegrationTests
+```
+
+Without them these tests are skipped.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[MIT](https://git.lytvyn.org/payments/api/paypal/-/blob/main/LICENSE)

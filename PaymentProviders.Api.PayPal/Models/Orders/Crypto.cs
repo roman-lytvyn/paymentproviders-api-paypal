@@ -1,0 +1,19 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.PayPal.Models;
+
+/// <summary>Pay With Crypto details response object.</summary>
+public class Crypto
+{
+    /// <summary>The two-character ISO 3166-1 purchase country code.</summary>
+    [JsonProperty("country_code")]
+    public string? CountryCode { get; set; }
+
+    /// <summary>The name of the account holder associated with Crypto wallet.</summary>
+    [JsonProperty("name")]
+    public CryptoAccountHolderName? Name { get; set; }
+
+    /// <summary>Customizes the payer experience during the approval process for the payment.</summary>
+    [JsonProperty("experience_context")]
+    public ExperienceContextBase? ExperienceContext { get; set; }
+}
