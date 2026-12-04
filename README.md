@@ -43,15 +43,10 @@ if (order.IsSuccess)
     Console.WriteLine($"Send the buyer to {order.Value!.Links!.First(link => link.Rel == "approve").Href}");
 ```
 
-`Create` works with the PayPal sandbox. For real payments choose the live environment in the settings:
+The client uses the PayPal sandbox. For real payments ask for the live environment:
 
 ```csharp
-var paypal = new PayPalApiClient(new PayPalApiSettings
-{
-    ClientId = clientId,
-    ClientSecret = clientSecret,
-    Environment = PayPalEnvironment.Live
-});
+var paypal = PayPalApiClient.Create(clientId, clientSecret, PayPalEnvironment.Live);
 ```
 
 ## Common tasks
@@ -168,6 +163,7 @@ var paypal = new PayPalApiClient(new PayPalApiSettings
 {
     ClientId = clientId,
     ClientSecret = clientSecret,
+    Environment = PayPalEnvironment.Live,
     Timeout = TimeSpan.FromSeconds(30)
 }, innerHandler: new HttpClientHandler { Proxy = proxy });
 ```

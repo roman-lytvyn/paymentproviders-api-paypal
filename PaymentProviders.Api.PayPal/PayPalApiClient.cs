@@ -43,7 +43,7 @@ public sealed partial class PayPalApiClient
 		CreateServices(transport);
 	}
 
-	/// <summary>Creates a client with the default settings, which point at the sandbox.</summary>
-	public static PayPalApiClient Create(string clientId, string clientSecret) =>
-		new(new PayPalApiSettings { ClientId = clientId, ClientSecret = clientSecret });
+	/// <summary>Creates a client for the sandbox, or for the live environment when asked to.</summary>
+	public static PayPalApiClient Create(string clientId, string clientSecret, PayPalEnvironment environment = PayPalEnvironment.Sandbox) =>
+		new(new PayPalApiSettings { ClientId = clientId, ClientSecret = clientSecret, Environment = environment });
 }
