@@ -7,7 +7,8 @@ namespace PaymentProviders.Api.PayPal.Transport;
 
 /// <summary>
 /// Signs requests with an access token obtained from the client ID and secret, reusing the token until shortly before
-/// it expires. When PayPal refuses to issue a token, its answer becomes the answer of the call.
+/// it expires. A call that PayPal answers with 401 is sent once more with a new token. When PayPal refuses to issue a
+/// token, its answer becomes the answer of the call.
 /// </summary>
 internal sealed class PayPalAuthHandler : DelegatingHandler
 {
@@ -37,35 +38,63 @@ internal sealed class PayPalAuthHandler : DelegatingHandler
 		if (request.Headers.Authorization != null || request.Headers.Contains("Authorization"))
 			return await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
-		var token = _token;
-		if (token == null || token.ExpiresAt <= DateTimeOffset.UtcNow)
-		{
-			await _lock.WaitAsync(cancellationToken).ConfigureAwait(false);
-			try
-			{
-				token = _token;
-				if (token == null || token.ExpiresAt <= DateTimeOffset.UtcNow)
-				{
-					var (issued, failure) = await RequestTokenAsync(request, cancellationToken).ConfigureAwait(false);
-					if (failure != null)
-						return failure;
+		var (token, failure) = await GetTokenAsync(request, cancellationToken).ConfigureAwait(false);
+		if (failure != null)
+			return failure;
 
-					_token = token = issued;
-				}
-			}
-			finally
-			{
-				_lock.Release();
-			}
-		}
+		// A buffered body can be sent a second time.
+		if (request.Content != null)
+			await request.Content.LoadIntoBufferAsync().ConfigureAwait(false);
 
-		request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token!.Value);
+		var response = await SendWithTokenAsync(request, token!, cancellationToken).ConfigureAwait(false);
+		if (response.StatusCode != HttpStatusCode.Unauthorized)
+			return response;
+
+		response.Dispose();
+
+		(token, failure) = await GetTokenAsync(request, cancellationToken).ConfigureAwait(false);
+		if (failure != null)
+			return failure;
+
+		return await SendWithTokenAsync(request, token!, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>Sends the request and forgets the token when PayPal rejects it.</summary>
+	private async Task<HttpResponseMessage> SendWithTokenAsync(HttpRequestMessage request, Token token, CancellationToken cancellationToken)
+	{
+		request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Value);
 
 		var response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
 		if (response.StatusCode == HttpStatusCode.Unauthorized)
 			Interlocked.CompareExchange(ref _token, null, token);
 
 		return response;
+	}
+
+	/// <summary>The cached token, or a new one when there is none or it is about to expire.</summary>
+	private async Task<(Token? Token, HttpResponseMessage? Failure)> GetTokenAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+	{
+		var token = _token;
+		if (token != null && token.ExpiresAt > DateTimeOffset.UtcNow)
+			return (token, null);
+
+		await _lock.WaitAsync(cancellationToken).ConfigureAwait(false);
+		try
+		{
+			token = _token;
+			if (token != null && token.ExpiresAt > DateTimeOffset.UtcNow)
+				return (token, null);
+
+			var (issued, failure) = await RequestTokenAsync(request, cancellationToken).ConfigureAwait(false);
+			if (failure == null)
+				_token = issued;
+
+			return (issued, failure);
+		}
+		finally
+		{
+			_lock.Release();
+		}
 	}
 
 	private async Task<(Token? Token, HttpResponseMessage? Failure)> RequestTokenAsync(HttpRequestMessage original, CancellationToken cancellationToken)

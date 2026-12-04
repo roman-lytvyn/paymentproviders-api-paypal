@@ -58,16 +58,43 @@ public class AuthenticationTests
 	}
 
 	[Test]
-	public async Task ARejectedTokenIsForgotten()
+	public async Task ARejectedCallIsRepeatedOnceWithANewToken()
+	{
+		var issued = 0;
+		var sent = new List<string>();
+		var stub = new StubHandler(request =>
+		{
+			sent.Add(request.Headers.Authorization!.ToString());
+			return sent.Count == 1
+				? StubHandler.Json(HttpStatusCode.Unauthorized, "{\"name\":\"AUTHENTICATION_FAILURE\"}")
+				: StubHandler.Json(HttpStatusCode.OK, "{}");
+		})
+		{
+			Token = () => StubHandler.Json(HttpStatusCode.OK, $"{{\"access_token\":\"token-{++issued}\",\"expires_in\":32400}}")
+		};
+
+		var result = await stub.Client().Disputes.SendMessageAsync("PP-D-1", new SendMessageRequest { Message = "hello" });
+
+		Assert.That(result.IsSuccess, Is.True);
+		Assert.That(sent, Is.EqualTo(new[] { "Bearer token-1", "Bearer token-2" }));
+		Assert.That(stub.Bodies[0], Does.Contain("hello"));
+		Assert.That(stub.Bodies[1], Is.EqualTo(stub.Bodies[0]));
+		Assert.That(stub.ContentTypes[1], Is.EqualTo(stub.ContentTypes[0]));
+	}
+
+	[Test]
+	public async Task ASecondRejectionIsReturnedAsTheError()
 	{
 		var stub = new StubHandler(_ => StubHandler.Json(HttpStatusCode.Unauthorized, "{\"name\":\"AUTHENTICATION_FAILURE\"}"));
 		var client = stub.Client();
 
-		await client.Orders.GetAsync("ORDER-1");
+		var result = await client.Orders.GetAsync("ORDER-1");
 		await client.Orders.GetAsync("ORDER-2");
 
-		Assert.That(stub.TokenRequests, Has.Count.EqualTo(2));
-		Assert.That(stub.Requests, Has.Count.EqualTo(2));
+		Assert.That(result.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+		Assert.That(result.Error!.Name, Is.EqualTo("AUTHENTICATION_FAILURE"));
+		Assert.That(stub.TokenRequests, Has.Count.EqualTo(4));
+		Assert.That(stub.Requests, Has.Count.EqualTo(4));
 	}
 
 	[Test]
