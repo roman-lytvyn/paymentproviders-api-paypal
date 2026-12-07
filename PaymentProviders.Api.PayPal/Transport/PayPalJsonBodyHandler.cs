@@ -4,11 +4,12 @@ namespace PaymentProviders.Api.PayPal.Transport;
 
 /// <summary>
 /// PayPal expects <c>Content-Type: application/json</c> on POST, PUT and PATCH calls also when there is nothing to
-/// send, and rejects a literal <c>null</c> body.
+/// send, and rejects a literal <c>null</c> body. Some of its APIs, payment links among them, also reject a
+/// <c>charset</c> parameter, so JSON requests are sent without one.
 /// </summary>
-internal sealed class PayPalEmptyBodyHandler : DelegatingHandler
+internal sealed class PayPalJsonBodyHandler : DelegatingHandler
 {
-	public PayPalEmptyBodyHandler(HttpMessageHandler innerHandler) : base(innerHandler)
+	public PayPalJsonBodyHandler(HttpMessageHandler innerHandler) : base(innerHandler)
 	{
 	}
 
@@ -20,6 +21,10 @@ internal sealed class PayPalEmptyBodyHandler : DelegatingHandler
 			var content = new ByteArrayContent(Array.Empty<byte>());
 			content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 			request.Content = content;
+		}
+		else if (request.Content?.Headers.ContentType is { MediaType: "application/json" } contentType)
+		{
+			contentType.CharSet = null;
 		}
 
 		return await base.SendAsync(request, cancellationToken).ConfigureAwait(false);

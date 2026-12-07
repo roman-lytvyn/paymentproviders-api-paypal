@@ -1,3 +1,4 @@
+using System.Net;
 using PaymentProviders.Api.PayPal.Models;
 
 namespace PaymentProviders.Api.PayPal.IntegrationTests;
@@ -7,55 +8,98 @@ public class InvoicesTests : TestsBase
 {
 	private static readonly byte[] PngSignature = { 0x89, 0x50, 0x4E, 0x47 };
 
+	private static readonly Notification Quietly = new() { SendToRecipient = false, SendToInvoicer = false };
+
 	[Test]
-	public async Task ASentInvoiceHasAQrCodeAndCanBeCancelled()
+	public async Task ADraftInvoiceCanBeChangedFoundAndDeleted()
 	{
-		var id = await CreateDraftAsync();
-		var quietly = new Notification { SendToRecipient = false, SendToInvoicer = false };
-		var sent = await Client.Invoices.SendAsync(id, quietly);
-		Assert.That(sent.IsSuccess, Is.True, Describe(sent));
+		var number = Ok(await Client.Invoices.GenerateNextNumberAsync()).Value!.InvoiceNumberValue!;
+		var draft = Draft();
+		draft.Detail!.InvoiceNumber = number;
+		var id = await CreateAsync(draft);
 
-		try
-		{
-			var qrCode = await Client.Invoices.GenerateQrCodeAsync(id, new InvoiceQrCodeRequest { Width = 150, Height = 150 });
-			Assert.That(qrCode.IsSuccess, Is.True, Describe(qrCode));
-			Assert.That(qrCode.Value!.Take(4), Is.EqualTo(PngSignature));
-		}
-		finally
-		{
-			var cancelled = await Client.Invoices.CancelAsync(id, quietly);
-			Assert.That(cancelled.IsSuccess, Is.True, Describe(cancelled));
-		}
-	}
+		draft.Detail.Note = "Changed";
+		Ok(await Client.Invoices.UpdateAsync(id, draft, new InvoicesUpdateOptions { SendToRecipient = false, SendToInvoicer = false }));
 
-	private async Task<string> CreateDraftAsync()
-	{
-		var number = await Client.Invoices.GenerateNextNumberAsync();
-		Assert.That(number.IsSuccess, Is.True, Describe(number));
-
-		var created = await Client.Invoices.CreateAsync(new Invoice
-		{
-			Detail = new InvoiceDetail { CurrencyCode = "USD", InvoiceNumber = number.Value!.InvoiceNumberValue },
-			Items = new List<InvoiceItem> { new() { Name = "Test item", Quantity = "1", UnitAmount = new Money { CurrencyCode = "USD", Value = "1.00" } } }
-		}, new PayPalRequestOptions { Prefer = "return=representation" });
-		Assert.That(created.IsSuccess, Is.True, Describe(created));
-		return created.Value!.Id!;
+		Assert.That(Ok(await Client.Invoices.GetAsync(id)).Value!.Detail!.Note, Is.EqualTo("Changed"));
+		Ok(await Client.Invoices.ListAsync());
+		Ok(await Client.Invoices.SearchAsync(new SearchData { InvoiceNumber = number }));
+		Ok(await Client.Invoices.DeleteAsync(id));
 	}
 
 	[Test]
-	public async Task ADraftInvoiceCanBeCreatedAndDeleted()
+	public async Task ASentInvoiceHasAQrCodeCanBeRemindedAndCancelled()
 	{
-		var id = await CreateDraftAsync();
+		var id = await CreateAsync(Draft());
+		Ok(await Client.Invoices.SendAsync(id, Quietly));
 
-		try
+		var qrCode = Ok(await Client.Invoices.GenerateQrCodeAsync(id, new InvoiceQrCodeRequest { Width = 150, Height = 150 }));
+		Assert.That(qrCode.Value!.Take(4), Is.EqualTo(PngSignature));
+		Ok(await Client.Invoices.RemindAsync(id, Quietly));
+		Ok(await Client.Invoices.CancelAsync(id, Quietly));
+	}
+
+	[Test]
+	public async Task PaymentsAndRefundsCanBeRecordedAndRemoved()
+	{
+		var today = DateTime.UtcNow.ToString("yyyy-MM-dd");
+		var paid = await CreateSentAsync();
+		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = "CASH", Amount = Usd("5.00"), PaymentDate = today }));
+		var payment = Ok(await Client.Invoices.GetAsync(paid)).Value!.Payments!.Transactions![0].PaymentId!;
+
+		Ok(await Client.Invoices.DeletePaymentAsync(paid, payment));
+
+		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = "CASH", Amount = Usd("5.00"), PaymentDate = today }));
+		var refund = Ok(await Client.Invoices.RecordRefundAsync(paid, new RefundDetail { Method = "CASH", Amount = Usd("1.00"), RefundDate = today }));
+		Ok(await Client.Invoices.DeleteRefundAsync(paid, refund.Value!.RefundId!));
+	}
+
+	[Test]
+	public async Task ConditionalRulesOfAnInvoice()
+	{
+		var id = await CreateAsync(Draft());
+		var terms = new RuleExpiryTerms { RuleExpiryCondition = ConditionalRuleConditions.ThirtyDaysAfterDueDate };
+		var rule = new ConditionalRule { ConditionalRuleType = ConditionalRuleType.AutoCancel, RuleExpiryTerms = terms };
+		const string missing = "CR-NONE";
+
+		Refused(await Client.Invoices.CreateConditionalRulesAsync(id, new ConditionalRules
 		{
-			var invoices = await Client.Invoices.ListAsync();
-			Assert.That(invoices.IsSuccess, Is.True, Describe(invoices));
-		}
-		finally
-		{
-			var deleted = await Client.Invoices.DeleteAsync(id);
-			Assert.That(deleted.IsSuccess, Is.True, Describe(deleted));
-		}
+			Rules = new List<Rules> { new() { ConditionalRuleType = ConditionalRuleType.AutoCancel, RuleExpiryTerms = terms } }
+		}), HttpStatusCode.InternalServerError);
+		Ok(await Client.Invoices.ListConditionalRulesAsync(id));
+		Refused(await Client.Invoices.GetConditionalRuleAsync(id, missing), HttpStatusCode.BadRequest);
+		Refused(await Client.Invoices.UpdateConditionalRuleAsync(id, missing, rule), HttpStatusCode.BadRequest);
+		Refused(await Client.Invoices.DeleteConditionalRuleAsync(id, missing), HttpStatusCode.BadRequest);
+
+		Refused(await Client.Invoices.CancelRemindersAsync(id), HttpStatusCode.UnprocessableEntity,
+			issue: "AUTOMATIC_REMINDERS_CANCELLATION_NOT_APPLICABLE");
+		Ok(await Client.Invoices.DeleteAsync(id));
+	}
+
+	[Test]
+	public async Task AccountingConnectionsAreNotServedByTheSandbox()
+	{
+		var id = await CreateAsync(Draft());
+
+		Refused(await Client.Invoices.ListAccountingConnectionsAsync(), HttpStatusCode.NotFound);
+		Refused(await Client.Invoices.GetAccountingConnectionsAsync(id), HttpStatusCode.NotFound);
+		Ok(await Client.Invoices.DeleteAsync(id));
+	}
+
+	private static Invoice Draft() => new()
+	{
+		Detail = new InvoiceDetail { CurrencyCode = "USD" },
+		PrimaryRecipients = new List<RecipientInfo> { new() { BillingInfo = new BillingInfo { EmailAddress = "jane.doe@example.com" } } },
+		Items = new List<InvoiceItem> { new() { Name = "Test item", Quantity = "1", UnitAmount = Usd("10.00") } }
+	};
+
+	private static async Task<string> CreateAsync(Invoice invoice) =>
+		Ok(await Client.Invoices.CreateAsync(invoice, new PayPalRequestOptions { Prefer = "return=representation" })).Value!.Id!;
+
+	private static async Task<string> CreateSentAsync()
+	{
+		var id = await CreateAsync(Draft());
+		Ok(await Client.Invoices.SendAsync(id, Quietly));
+		return id;
 	}
 }

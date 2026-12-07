@@ -1,0 +1,39 @@
+using PaymentProviders.Api.PayPal.Models;
+
+namespace PaymentProviders.Api.PayPal.IntegrationTests;
+
+/// <summary>Payouts in the sandbox, with sandbox money.</summary>
+public class PayoutsTests : TestsBase
+{
+	[Test]
+	public async Task AnUnclaimedPayoutCanBeReadAndCancelled()
+	{
+		var batch = Ok(await Client.Payouts.CreateAsync(new CreatePayoutRequest
+		{
+			SenderBatchHeader = new SenderBatchHeader { SenderBatchId = Unique("batch")[..30] },
+			Items = new List<PayoutItemRequest>
+			{
+				new()
+				{
+					RecipientType = "EMAIL",
+					// Nobody has an account with this address, so the payout stays unclaimed.
+					Receiver = Unique("nobody") + "@example.com",
+					Amount = new Currency { CurrencyValue = "USD", Value = "1.00" },
+					SenderItemId = "1"
+				}
+			}
+		})).Value!.BatchHeader!.PayoutBatchId!;
+
+		var read = Ok(await Client.Payouts.GetAsync(batch)).Value!;
+		for (var attempt = 0; attempt < 36 && read.BatchHeader!.BatchStatus != "SUCCESS"; attempt++)
+		{
+			await Task.Delay(TimeSpan.FromSeconds(5));
+			read = Ok(await Client.Payouts.GetAsync(batch)).Value!;
+		}
+
+		Assert.That(read.BatchHeader!.BatchStatus, Is.EqualTo("SUCCESS"), "The sandbox did not process the batch in time.");
+		var item = read.Items![0].PayoutItemId!;
+		Ok(await Client.Payouts.GetItemAsync(item));
+		Ok(await Client.Payouts.CancelItemAsync(item));
+	}
+}
