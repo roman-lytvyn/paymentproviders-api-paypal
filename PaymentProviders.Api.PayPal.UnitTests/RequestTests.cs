@@ -111,8 +111,19 @@ public class RequestTests
 		await stub.Client().Disputes.AcceptClaimAsync("PP-D-1", new AcceptClaimRequest { Note = "note" });
 
 		Assert.That(stub.Requests[0].RequestUri!.AbsolutePath, Is.EqualTo("/v1/customer/disputes/PP-D-1/accept-claim"));
-		Assert.That(stub.ContentTypes[0], Does.StartWith("application/json"));
+		Assert.That(stub.ContentTypes[0], Is.EqualTo("application/json"));
 		Assert.That(JObject.Parse(stub.Bodies[0])["note"]!.Value<string>(), Is.EqualTo("note"));
+	}
+
+	[Test]
+	public async Task JsonBodiesAreSentWithoutACharset()
+	{
+		var stub = new StubHandler();
+
+		await stub.Client().PaymentLinks.CreateAsync(new PaymentResourceEntity { IntegrationMode = "LINK", Type = "BUY_NOW" });
+
+		Assert.That(stub.ContentTypes[0], Is.EqualTo("application/json"));
+		Assert.That(stub.Bodies[0], Does.Contain("BUY_NOW"));
 	}
 
 	[Test]

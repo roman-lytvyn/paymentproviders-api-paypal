@@ -235,6 +235,9 @@ dotnet test PaymentProviders.Api.PayPal.IntegrationTests
 
 Without them these tests are skipped.
 
+A run also writes `endpoints.txt` next to the test assembly: every endpoint of the client, marked as successful or as
+refused by the sandbox with the reason listed in `SandboxLimits.cs`. The pipeline fails on an endpoint with neither.
+
 ## License
 
 [MIT](https://git.lytvyn.org/payments/api/paypal/-/blob/main/LICENSE)

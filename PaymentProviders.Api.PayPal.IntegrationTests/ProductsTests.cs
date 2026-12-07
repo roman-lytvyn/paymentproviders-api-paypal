@@ -6,12 +6,13 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 public class ProductsTests : TestsBase
 {
 	[Test]
-	public async Task AProductCanBeCreatedAndListed()
+	public async Task AProductCanBeCreatedChangedReadAndListed()
 	{
-		var created = await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = "SERVICE" });
-		Assert.That(created.IsSuccess, Is.True, Describe(created));
+		var id = Ok(await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = "SERVICE" })).Value!.Id!;
 
-		var products = await Client.Products.ListAsync(new ProductsListOptions { PageSize = 5, TotalRequired = true });
-		Assert.That(products.IsSuccess, Is.True, Describe(products));
+		Ok(await Client.Products.PatchAsync(id, new List<Patch> { new() { Op = PatchOp.Add, Path = "/description", Value = "Changed" } }));
+
+		Assert.That(Ok(await Client.Products.GetAsync(id)).Value!.Description, Is.EqualTo("Changed"));
+		Ok(await Client.Products.ListAsync(new ProductsListOptions { PageSize = 5, TotalRequired = true }));
 	}
 }

@@ -80,4 +80,36 @@ public class OrdersTests : TestsBase
 		Assert.That(result.Error!.Name, Is.Not.Null);
 		Assert.That(result.DebugId, Is.Not.Null);
 	}
+
+	[Test]
+	public async Task AnOrderCanBeChangedAndGivenAPaymentSourceButNotCompletedWithoutTheBuyer()
+	{
+		var id = Ok(await Client.Orders.CreateAsync(new OrderRequest
+		{
+			Intent = CheckoutPaymentIntent.Authorize,
+			PurchaseUnits = new List<PurchaseUnitRequest>
+			{
+				new() { ReferenceId = "unit1", Amount = new AmountWithBreakdown { CurrencyCode = "USD", Value = "10.00" } }
+			}
+		}, new PayPalRequestOptions { RequestId = Unique("order") })).Value!.Id!;
+
+		Ok(await Client.Orders.PatchAsync(id,
+			new List<Patch> { new() { Op = PatchOp.Add, Path = "/purchase_units/@reference_id=='unit1'/description", Value = "Changed" } }));
+		Ok(await Client.Orders.ConfirmPaymentSourceAsync(id, new ConfirmOrderRequest
+		{
+			PaymentSource = new PaymentSource
+			{
+				Paypal = new PaypalWallet
+				{
+					ExperienceContext = new PaypalWalletExperienceContext { ReturnUrl = "https://example.com/thank-you", CancelUrl = "https://example.com/cart" }
+				}
+			}
+		}));
+		Refused(await Client.Orders.AuthorizeAsync(id), HttpStatusCode.UnprocessableEntity, issue: "ORDER_NOT_APPROVED");
+		Refused(await Client.Orders.CaptureAsync(id), HttpStatusCode.UnprocessableEntity, issue: "ACTION_DOES_NOT_MATCH_INTENT");
+		Refused(await Client.Orders.AddTrackingAsync(id, new OrderTrackerRequest { TrackingNumber = "TRACK1", Carrier = "UPS", CaptureId = "MISSING123" }),
+			HttpStatusCode.UnprocessableEntity, issue: "CAPTURE_ID_NOT_FOUND");
+		Refused(await Client.Orders.UpdateTrackingAsync(id, "MISSING123",
+			new List<Patch> { new() { Op = PatchOp.Replace, Path = "/status", Value = "CANCELLED" } }), HttpStatusCode.InternalServerError);
+	}
 }

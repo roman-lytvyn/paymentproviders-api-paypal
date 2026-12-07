@@ -29,7 +29,7 @@ public sealed partial class PayPalApiClient
 
 		var transportHandler = innerHandler ?? new HttpClientHandler();
 		var logHandler = logger != null ? new HttpLoggingHandler(logger, transportHandler) : transportHandler;
-		var bodyHandler = new PayPalEmptyBodyHandler(logHandler);
+		var bodyHandler = new PayPalJsonBodyHandler(logHandler);
 		var baseAddress = new Uri(settings.Environment == PayPalEnvironment.Live
 			? "https://api-m.paypal.com"
 			: "https://api-m.sandbox.paypal.com");
