@@ -35,6 +35,7 @@ public sealed partial class PayPalApiClient
 			: "https://api-m.sandbox.paypal.com");
 		var authHandler = new PayPalAuthHandler(settings.ClientId, settings.ClientSecret, baseAddress, bodyHandler);
 		var httpClient = new HttpClient(authHandler) { BaseAddress = baseAddress };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.PayPal", typeof(PayPalApiClient).Assembly.GetName().Version?.ToString(3)));
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
 
