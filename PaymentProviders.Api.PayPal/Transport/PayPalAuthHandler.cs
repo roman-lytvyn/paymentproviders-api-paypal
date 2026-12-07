@@ -103,6 +103,7 @@ internal sealed class PayPalAuthHandler : DelegatingHandler
 		{
 			Content = new FormUrlEncodedContent(new[] { new KeyValuePair<string, string>("grant_type", "client_credentials") })
 		};
+		request.Headers.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.PayPal", typeof(PayPalAuthHandler).Assembly.GetName().Version?.ToString(3)));
 		request.Headers.Authorization = new AuthenticationHeaderValue("Basic", _credentials);
 		request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
