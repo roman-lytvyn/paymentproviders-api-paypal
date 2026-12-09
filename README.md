@@ -2,7 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
-[![endpoints](https://git.lytvyn.org/payments/api/paypal/-/jobs/artifacts/main/raw/TestResults/endpoints.svg?job=integration-tests)](https://git.lytvyn.org/payments/api/paypal/-/blob/main/PaymentProviders.Api.PayPal.IntegrationTests/SandboxLimits.cs)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fpayments%2Fapi%2Fpaypal%2F-%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/paypal/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/paypal/-/blob/main/LICENSE)
