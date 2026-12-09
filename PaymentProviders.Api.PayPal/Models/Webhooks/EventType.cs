@@ -7,6 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class EventType
 {
     /// <summary>The unique event name. Note: To subscribe to all events, including events as they are added, specify an <c>*</c> as the value to represent a wildcard.</summary>
+    /// <seealso cref="PayPalEventTypes"/>
     [JsonProperty("name")]
     public string? Name { get; set; }
 

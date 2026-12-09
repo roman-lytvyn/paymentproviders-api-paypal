@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CodeSnippetStacked
 {
     /// <summary>To identify the flavour of code snippets for stacked button (e.g. "HTML", "REACT").</summary>
-    /// <seealso cref="CodeSnippetStackedFramework"/>
+    /// <seealso cref="CodeSnippetFramework"/>
     [JsonProperty("framework")]
     public string? Framework { get; set; }
 

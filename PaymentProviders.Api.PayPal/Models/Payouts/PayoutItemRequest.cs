@@ -42,7 +42,7 @@ public class PayoutItemRequest
     public PayoutApplicationContext? ApplicationContext { get; set; }
 
     /// <summary>The purpose of the transaction.</summary>
-    /// <seealso cref="PurposeEnum"/>
+    /// <seealso cref="PayoutPurpose"/>
     [JsonProperty("purpose")]
     public string? Purpose { get; set; }
 }

@@ -58,7 +58,7 @@ public class BusinessEntity
     public CurrencyRange? AverageMonthlyVolumeRange { get; set; }
 
     /// <summary>The account's purpose code.</summary>
-    /// <seealso cref="PurposeCodeEnum"/>
+    /// <seealso cref="PayoutPurposeCode"/>
     [JsonProperty("purpose_code")]
     public List<string>? PurposeCode { get; set; }
 

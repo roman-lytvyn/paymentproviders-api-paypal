@@ -23,7 +23,7 @@ public class RefundDetail
     public Money? Amount { get; set; }
 
     /// <summary>The payment mode or method through which the invoicer can accept the payments.</summary>
-    /// <seealso cref="RefundDetailMethod"/>
+    /// <seealso cref="InvoicePaymentMethod"/>
     [JsonProperty("method")]
     public string? Method { get; set; }
 }

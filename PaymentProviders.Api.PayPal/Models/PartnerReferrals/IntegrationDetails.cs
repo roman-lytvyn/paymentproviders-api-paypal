@@ -8,7 +8,7 @@ public class IntegrationDetails
 {
     /// <summary>The integration details for PayPal CLASSIC endpoints.</summary>
     [JsonProperty("classic_api_integration")]
-    public Dictionary<string, object>? ClassicApiIntegration { get; set; }
+    public Dictionary<string, dynamic>? ClassicApiIntegration { get; set; }
 
     /// <summary>The integration details for PayPal REST endpoints.</summary>
     [JsonProperty("rest_api_integration")]

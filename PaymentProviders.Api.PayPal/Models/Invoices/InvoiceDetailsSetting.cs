@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class InvoiceDetailsSetting
 {
     /// <summary>The field names for the invoice details.</summary>
-    /// <seealso cref="InvoiceDetailsSettingsField"/>
+    /// <seealso cref="InvoiceDetailsField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

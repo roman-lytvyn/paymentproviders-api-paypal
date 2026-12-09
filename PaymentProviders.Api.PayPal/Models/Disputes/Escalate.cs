@@ -10,5 +10,5 @@ public class Escalate
     public string? Note { get; set; }
 
     [JsonProperty("buyer_escalation_reason")]
-    public object? BuyerEscalationReason { get; set; }
+    public dynamic? BuyerEscalationReason { get; set; }
 }

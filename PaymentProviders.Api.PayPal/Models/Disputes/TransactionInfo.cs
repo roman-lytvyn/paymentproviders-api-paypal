@@ -23,7 +23,7 @@ public class TransactionInfo
     public string? CreateTime { get; set; }
 
     /// <summary>The transaction status.</summary>
-    /// <seealso cref="TransactionInfoTransactionStatus"/>
+    /// <seealso cref="ReportTransactionStatus"/>
     [JsonProperty("transaction_status")]
     public string? TransactionStatus { get; set; }
 
@@ -56,5 +56,5 @@ public class TransactionInfo
     public List<ItemInfo>? Items { get; set; }
 
     [JsonProperty("payment_processor")]
-    public object? PaymentProcessor { get; set; }
+    public dynamic? PaymentProcessor { get; set; }
 }

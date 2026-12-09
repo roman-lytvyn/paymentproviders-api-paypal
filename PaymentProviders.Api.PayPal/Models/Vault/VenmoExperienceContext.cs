@@ -11,7 +11,7 @@ public class VenmoExperienceContext
     public string? BrandName { get; set; }
 
     /// <summary>The shipping preference. This only applies to PayPal payment source.</summary>
-    /// <seealso cref="VenmoExperienceContextShippingPreference"/>
+    /// <seealso cref="ShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 

@@ -16,7 +16,7 @@ public class Patch
 
     /// <summary>The value to apply. The <c>remove</c>, <c>copy</c>, and <c>move</c> operations do not require a value. Since JSON Patch allows any type for <c>value</c>, the <c>type</c> property is not specified.</summary>
     [JsonProperty("value")]
-    public object? Value { get; set; }
+    public dynamic? Value { get; set; }
 
     /// <summary>The JSON Pointer to the target document location from which to move the value. Required for the <c>move</c> operation.</summary>
     [JsonProperty("from")]

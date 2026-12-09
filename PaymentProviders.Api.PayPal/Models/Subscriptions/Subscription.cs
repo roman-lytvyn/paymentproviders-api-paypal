@@ -55,7 +55,7 @@ public class Subscription
 
     /// <summary>The payer's holding preference for subscriptions payments.</summary>
     [JsonProperty("payer_holding_preference")]
-    public object? PayerHoldingPreference { get; set; }
+    public dynamic? PayerHoldingPreference { get; set; }
 
     /// <summary>The custom id for the subscription. Can be invoice id.</summary>
     [JsonProperty("custom_id")]

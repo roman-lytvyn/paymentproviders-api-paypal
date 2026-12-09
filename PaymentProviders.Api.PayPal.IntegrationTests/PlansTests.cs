@@ -28,7 +28,7 @@ public class PlansTests : TestsBase
 	/// <summary>An active monthly plan of a new product.</summary>
 	internal static async Task<string> CreatePlanAsync()
 	{
-		var product = Ok(await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = "SERVICE" })).Value!;
+		var product = Ok(await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = ProductType.Service })).Value!;
 
 		return Ok(await Client.Plans.CreateAsync(new PlanCreateRequest
 		{
@@ -38,10 +38,10 @@ public class PlansTests : TestsBase
 			{
 				new()
 				{
-					TenureType = "REGULAR",
+					TenureType = TenureType.Regular,
 					Sequence = 1,
 					TotalCycles = 0,
-					Frequency = new Frequency { IntervalUnit = "MONTH", IntervalCount = 1 },
+					Frequency = new Frequency { IntervalUnit = FrequencyIntervalUnit.Month, IntervalCount = 1 },
 					PricingScheme = new SubscriptionPricingScheme { FixedPrice = Usd("5.00") }
 				}
 			},

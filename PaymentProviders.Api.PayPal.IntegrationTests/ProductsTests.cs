@@ -8,7 +8,7 @@ public class ProductsTests : TestsBase
 	[Test]
 	public async Task AProductCanBeCreatedChangedReadAndListed()
 	{
-		var id = Ok(await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = "SERVICE" })).Value!.Id!;
+		var id = Ok(await Client.Products.CreateAsync(new ProductCreateRequest { Name = "Integration test product", Type = ProductType.Service })).Value!.Id!;
 
 		Ok(await Client.Products.PatchAsync(id, new List<Patch> { new() { Op = PatchOp.Add, Path = "/description", Value = "Changed" } }));
 

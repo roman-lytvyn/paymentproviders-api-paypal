@@ -15,7 +15,7 @@ public class PlanCreateRequest
     public string? Name { get; set; }
 
     /// <summary>The initial state of the plan. Allowed input values are CREATED and ACTIVE.</summary>
-    /// <seealso cref="PlanCreateRequestStatus"/>
+    /// <seealso cref="PlanStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

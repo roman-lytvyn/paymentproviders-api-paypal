@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class FindEligibleMethodsRequestCustomer
 {
     /// <summary>Country from which the customer is purchasing products/services from the merchant/partner. Result will factor in local payment methods that are available in the country mentioned. Value should be in the 2-character ISO 3166-1 code format.</summary>
+    /// <seealso cref="PayPalCountries"/>
     [JsonProperty("country_code")]
     public string? CountryCode { get; set; }
 

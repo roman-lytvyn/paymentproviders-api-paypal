@@ -44,7 +44,7 @@ public abstract class TestsBase
 			Assert.That(response.Error!.Details?.Select(detail => detail.Issue), Does.Contain(issue), Describe(response));
 	}
 
-	protected static Money Usd(string value) => new() { CurrencyCode = "USD", Value = value };
+	protected static Money Usd(string value) => new() { CurrencyCode = PayPalCurrencies.Usd, Value = value };
 
 	protected static string Time(DateTime utc) => utc.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
 

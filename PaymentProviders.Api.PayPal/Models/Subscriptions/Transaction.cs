@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Transaction
 {
     /// <summary>The status of the captured payment.</summary>
-    /// <seealso cref="TransactionStatus"/>
+    /// <seealso cref="CaptureStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

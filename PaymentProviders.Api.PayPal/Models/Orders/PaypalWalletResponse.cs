@@ -14,7 +14,7 @@ public class PaypalWalletResponse
     public string? AccountId { get; set; }
 
     /// <summary>The account status indicates whether the buyer has verified the financial details associated with their PayPal account.</summary>
-    /// <seealso cref="PaypalWalletResponseAccountStatus"/>
+    /// <seealso cref="PaypalAccountStatus"/>
     [JsonProperty("account_status")]
     public string? AccountStatus { get; set; }
 
@@ -56,7 +56,7 @@ public class PaypalWalletResponse
     public PaypalWalletStoredCredential? StoredCredential { get; set; }
 
     /// <summary>This field indicates the status of PayPal's Checkout experience throughout the order lifecycle. The values reflect the current stage of the checkout process.</summary>
-    /// <seealso cref="PaypalWalletResponseExperienceStatus"/>
+    /// <seealso cref="PaypalExperienceStatus"/>
     [JsonProperty("experience_status")]
     public string? ExperienceStatus { get; set; }
 }

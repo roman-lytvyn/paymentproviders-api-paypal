@@ -57,12 +57,12 @@ public class TrackingTracker
     public string? LastUpdatedTime { get; set; }
 
     /// <summary>To denote whether the shipment is sent forward to the receiver or returned back.</summary>
-    /// <seealso cref="TrackingTrackerShipmentDirection"/>
+    /// <seealso cref="ShipmentDirection"/>
     [JsonProperty("shipment_direction")]
     public string? ShipmentDirection { get; set; }
 
     /// <summary>To denote which party uploaded the shipment tracking info.</summary>
-    /// <seealso cref="TrackingTrackerShipmentUploader"/>
+    /// <seealso cref="ShipmentUploader"/>
     [JsonProperty("shipment_uploader")]
     public string? ShipmentUploader { get; set; }
 

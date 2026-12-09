@@ -45,5 +45,5 @@ public class SubscriptionRequestPost
 
     /// <summary>Merchant's inventory identifier details for the WPS hosted button.</summary>
     [JsonProperty("merchant_inventory")]
-    public object? MerchantInventory { get; set; }
+    public dynamic? MerchantInventory { get; set; }
 }

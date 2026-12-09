@@ -19,7 +19,7 @@ public class ShippingWithTrackingDetails
     public Phone? PhoneNumber { get; set; }
 
     /// <summary>A classification for the method of purchase fulfillment (e.g shipping, in-store pickup, etc). Either <c>type</c> or <c>options</c> may be present, but not both.</summary>
-    /// <seealso cref="ShippingWithTrackingDetailsType"/>
+    /// <seealso cref="ShippingDetailType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

@@ -2,6 +2,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using PaymentProviders.Api.PayPal.Models;
 
 namespace PaymentProviders.Api.PayPal.UnitTests;
 
@@ -117,7 +118,7 @@ public class WebhookTests
 
 		var result = await stub.Client().Webhooks.VerifySignatureAsync(Headers(), "webhook-1", Body);
 
-		Assert.That(result.Value!.VerificationStatus, Is.EqualTo("SUCCESS"));
+		Assert.That(result.Value!.VerificationStatus, Is.EqualTo(WebhookVerificationStatus.Success));
 		Assert.That(stub.Requests[0].RequestUri!.AbsolutePath, Is.EqualTo("/v1/notifications/verify-webhook-signature"));
 		Assert.That(stub.Bodies[0], Does.Contain("\"webhook_id\":\"webhook-1\"").And.EndWith("\"webhook_event\":" + Body + "}"));
 	}

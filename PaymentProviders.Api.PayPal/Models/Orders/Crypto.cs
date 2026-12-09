@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Crypto
 {
     /// <summary>The two-character ISO 3166-1 purchase country code.</summary>
+    /// <seealso cref="PayPalCountries"/>
     [JsonProperty("country_code")]
     public string? CountryCode { get; set; }
 

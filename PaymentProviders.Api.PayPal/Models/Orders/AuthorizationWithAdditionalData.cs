@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class AuthorizationWithAdditionalData
 {
     /// <summary>The status for the authorized payment.</summary>
-    /// <seealso cref="AuthorizationWithAdditionalDataStatus"/>
+    /// <seealso cref="AuthorizationStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

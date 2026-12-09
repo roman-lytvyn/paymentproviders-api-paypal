@@ -15,12 +15,12 @@ public class PaypalWalletExperienceContext
     public string? Locale { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
-    /// <seealso cref="PaypalWalletExperienceContextShippingPreference"/>
+    /// <seealso cref="ShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 
     /// <summary>The preference to display the contact information (buyer’s shipping email &amp; phone number) on PayPal's checkout for easy merchant-buyer communication.</summary>
-    /// <seealso cref="PaypalWalletExperienceContextContactPreference"/>
+    /// <seealso cref="ContactPreference"/>
     [JsonProperty("contact_preference")]
     public string? ContactPreference { get; set; }
 
@@ -37,17 +37,17 @@ public class PaypalWalletExperienceContext
     public AppSwitchContext? AppSwitchContext { get; set; }
 
     /// <summary>The type of landing page to show on the PayPal site for customer checkout.</summary>
-    /// <seealso cref="PaypalWalletExperienceContextLandingPage"/>
+    /// <seealso cref="PaypalLandingPage"/>
     [JsonProperty("landing_page")]
     public string? LandingPage { get; set; }
 
     /// <summary>Configures a Continue or Pay Now checkout flow.</summary>
-    /// <seealso cref="PaypalWalletExperienceContextUserAction"/>
+    /// <seealso cref="PaypalWalletUserAction"/>
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }
 
     /// <summary>The merchant-preferred payment methods.</summary>
-    /// <seealso cref="PaypalWalletExperienceContextPaymentMethodPreference"/>
+    /// <seealso cref="PaymentMethodPreference"/>
     [JsonProperty("payment_method_preference")]
     public string? PaymentMethodPreference { get; set; }
 

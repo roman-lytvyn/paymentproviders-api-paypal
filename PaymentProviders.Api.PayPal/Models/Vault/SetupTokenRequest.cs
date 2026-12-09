@@ -15,5 +15,5 @@ public class SetupTokenRequest
 
     /// <summary>Insights API's session identifier used to track the shopper's analytics.</summary>
     [JsonProperty("shopper_session_id")]
-    public object? ShopperSessionId { get; set; }
+    public dynamic? ShopperSessionId { get; set; }
 }

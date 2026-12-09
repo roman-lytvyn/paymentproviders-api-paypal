@@ -44,20 +44,20 @@ public class ItemInfo
     public string? ItemType { get; set; }
 
     [JsonProperty("product_details")]
-    public object? ProductDetails { get; set; }
+    public dynamic? ProductDetails { get; set; }
 
     [JsonProperty("service_details")]
-    public object? ServiceDetails { get; set; }
+    public dynamic? ServiceDetails { get; set; }
 
     [JsonProperty("booking_details")]
-    public object? BookingDetails { get; set; }
+    public dynamic? BookingDetails { get; set; }
 
     [JsonProperty("digital_download_details")]
-    public object? DigitalDownloadDetails { get; set; }
+    public dynamic? DigitalDownloadDetails { get; set; }
 
     [JsonProperty("cancellation_details")]
-    public object? CancellationDetails { get; set; }
+    public dynamic? CancellationDetails { get; set; }
 
     [JsonProperty("agreed_refund_details")]
-    public object? AgreedRefundDetails { get; set; }
+    public dynamic? AgreedRefundDetails { get; set; }
 }

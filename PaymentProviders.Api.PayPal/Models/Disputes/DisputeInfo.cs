@@ -24,7 +24,7 @@ public class DisputeInfo
     public string? Reason { get; set; }
 
     /// <summary>The overall status of the dispute, constant for all the parties involved at anytime during the dispute lifecycle.</summary>
-    /// <seealso cref="DisputeInfoStatus"/>
+    /// <seealso cref="DisputeStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

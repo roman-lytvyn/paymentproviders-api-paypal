@@ -44,13 +44,13 @@ public class InvoicesTests : TestsBase
 	{
 		var today = DateTime.UtcNow.ToString("yyyy-MM-dd");
 		var paid = await CreateSentAsync();
-		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = "CASH", Amount = Usd("5.00"), PaymentDate = today }));
+		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = InvoicePaymentMethod.Cash, Amount = Usd("5.00"), PaymentDate = today }));
 		var payment = Ok(await Client.Invoices.GetAsync(paid)).Value!.Payments!.Transactions![0].PaymentId!;
 
 		Ok(await Client.Invoices.DeletePaymentAsync(paid, payment));
 
-		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = "CASH", Amount = Usd("5.00"), PaymentDate = today }));
-		var refund = Ok(await Client.Invoices.RecordRefundAsync(paid, new RefundDetail { Method = "CASH", Amount = Usd("1.00"), RefundDate = today }));
+		Ok(await Client.Invoices.RecordPaymentAsync(paid, new PaymentDetail { Method = InvoicePaymentMethod.Cash, Amount = Usd("5.00"), PaymentDate = today }));
+		var refund = Ok(await Client.Invoices.RecordRefundAsync(paid, new RefundDetail { Method = InvoicePaymentMethod.Cash, Amount = Usd("1.00"), RefundDate = today }));
 		Ok(await Client.Invoices.DeleteRefundAsync(paid, refund.Value!.RefundId!));
 	}
 
@@ -58,7 +58,7 @@ public class InvoicesTests : TestsBase
 	public async Task ConditionalRulesOfAnInvoice()
 	{
 		var id = await CreateAsync(Draft());
-		var terms = new RuleExpiryTerms { RuleExpiryCondition = ConditionalRuleConditions.ThirtyDaysAfterDueDate };
+		var terms = new RuleExpiryTerms { RuleExpiryCondition = ConditionalRuleCondition.ThirtyDaysAfterDueDate };
 		var rule = new ConditionalRule { ConditionalRuleType = ConditionalRuleType.AutoCancel, RuleExpiryTerms = terms };
 		const string missing = "CR-NONE";
 
@@ -88,7 +88,7 @@ public class InvoicesTests : TestsBase
 
 	private static Invoice Draft() => new()
 	{
-		Detail = new InvoiceDetail { CurrencyCode = "USD" },
+		Detail = new InvoiceDetail { CurrencyCode = PayPalCurrencies.Usd },
 		PrimaryRecipients = new List<RecipientInfo> { new() { BillingInfo = new BillingInfo { EmailAddress = "jane.doe@example.com" } } },
 		Items = new List<InvoiceItem> { new() { Name = "Test item", Quantity = "1", UnitAmount = Usd("10.00") } }
 	};

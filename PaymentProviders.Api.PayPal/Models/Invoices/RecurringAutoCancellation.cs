@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RecurringAutoCancellation
 {
     /// <summary>The condition, relative to each occurrence's due date, after which the invoice is automatically cancelled if it remains unpaid.</summary>
-    /// <seealso cref="ConditionalRuleRelativeConditions"/>
+    /// <seealso cref="ConditionalRuleRelativeCondition"/>
     [JsonProperty("condition")]
     public string? Condition { get; set; }
 }

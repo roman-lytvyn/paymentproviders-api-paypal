@@ -10,7 +10,7 @@ public class PricingScheme
     public Money? Price { get; set; }
 
     /// <summary>The pricing model for the billing cycle.</summary>
-    /// <seealso cref="PricingSchemePricingModel"/>
+    /// <seealso cref="PricingModel"/>
     [JsonProperty("pricing_model")]
     public string? PricingModel { get; set; }
 

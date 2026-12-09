@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Adjudicate
 {
     /// <summary>The outcome of the adjudication.</summary>
-    /// <seealso cref="AdjudicateAdjudicationOutcome"/>
+    /// <seealso cref="AdjudicationOutcome"/>
     [JsonProperty("adjudication_outcome")]
     public string? AdjudicationOutcome { get; set; }
 }

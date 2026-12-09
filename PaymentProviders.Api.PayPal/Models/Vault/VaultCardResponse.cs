@@ -14,7 +14,7 @@ public class VaultCardResponse
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="VaultCardResponseBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
@@ -53,5 +53,5 @@ public class VaultCardResponse
     public string? Type { get; set; }
 
     [JsonProperty("network_token")]
-    public object? NetworkToken { get; set; }
+    public dynamic? NetworkToken { get; set; }
 }

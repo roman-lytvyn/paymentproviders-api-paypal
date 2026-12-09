@@ -37,6 +37,7 @@ public class PersonAddressDetail
     public string? PostalCode { get; set; }
 
     /// <summary>The two-character ISO 3166-1 code that identifies the country or region. Note: The country code for Great Britain is <c>GB</c> and not <c>UK</c> as used in the top-level domain names for that country. Use the <c>C2</c> country code for China worldwide for comparable uncontrolled price (CUP) method, bank card, and cross-border transactions.</summary>
+    /// <seealso cref="PayPalCountries"/>
     [JsonProperty("country_code")]
     public string? CountryCode { get; set; }
 

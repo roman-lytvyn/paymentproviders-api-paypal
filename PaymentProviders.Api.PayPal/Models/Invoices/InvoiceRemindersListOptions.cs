@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class InvoiceRemindersListOptions
 {
     /// <summary>Filters reminder configurations by reminder type. If not provided, all reminder configurations (BEFORE_DUE and AFTER_DUE) are returned.</summary>
-    /// <seealso cref="InvoiceRemindersListType"/>
+    /// <seealso cref="ReminderType"/>
     public string? Type { get; set; }
 
     internal IDictionary<string, string> ToQuery() =>

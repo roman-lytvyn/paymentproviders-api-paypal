@@ -14,7 +14,7 @@ public class PaymentPreferences
     public Money? SetupFee { get; set; }
 
     /// <summary>The action to take on the subscription if the initial payment for the setup fails.</summary>
-    /// <seealso cref="PaymentPreferencesSetupFeeFailureAction"/>
+    /// <seealso cref="SetupFeeFailureAction"/>
     [JsonProperty("setup_fee_failure_action")]
     public string? SetupFeeFailureAction { get; set; }
 

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Runtime.Serialization;
 
 namespace PaymentProviders.Api.PayPal.Models;
 
@@ -23,6 +25,7 @@ public class PayPalEvent
     public string? EventVersion { get; set; }
 
     /// <summary>The event that triggered the webhook event notification.</summary>
+    /// <seealso cref="PayPalEventTypes"/>
     [JsonProperty("event_type")]
     public string? EventType { get; set; }
 
@@ -34,9 +37,82 @@ public class PayPalEvent
     [JsonProperty("resource_version")]
     public string? ResourceVersion { get; set; }
 
-    /// <summary>The resource that triggered the webhook event notification.</summary>
     [JsonProperty("resource")]
-    public Dictionary<string, object>? Resource { get; set; }
+    private JToken? ResourceValue { get; set; }
+
+    /// <summary>Reads the raw resource into the property for its kind; the other properties stay null.</summary>
+    [OnDeserialized]
+    private void ReadResource(StreamingContext context)
+    {
+        if (ResourceValue == null)
+            return;
+        switch (ResourceType)
+        {
+            case "authorization":
+                Authorization = ResourceValue.ToObject<Authorization>();
+                break;
+            case "capture":
+                Capture = ResourceValue.ToObject<Capture>();
+                break;
+            case "checkout-order":
+                Order = ResourceValue.ToObject<Order>();
+                break;
+            case "dispute":
+                Dispute = ResourceValue.ToObject<Dispute>();
+                break;
+            case "invoices":
+                Invoice = ResourceValue.ToObject<Invoice>();
+                break;
+            case "payment_batch":
+                PayoutBatch = ResourceValue.ToObject<PayoutBatch>();
+                break;
+            case "refund":
+                Refund = ResourceValue.ToObject<Refund>();
+                break;
+            case "subscription":
+                Subscription = ResourceValue.ToObject<Subscription>();
+                break;
+            default:
+                Other = ResourceValue.ToObject<Dictionary<string, dynamic>>();
+                break;
+        }
+    }
+
+    /// <summary>Set when the resource is of kind <c>authorization</c>.</summary>
+    [JsonIgnore]
+    public Authorization? Authorization { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>capture</c>.</summary>
+    [JsonIgnore]
+    public Capture? Capture { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>checkout-order</c>.</summary>
+    [JsonIgnore]
+    public Order? Order { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>dispute</c>.</summary>
+    [JsonIgnore]
+    public Dispute? Dispute { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>invoices</c>.</summary>
+    [JsonIgnore]
+    public Invoice? Invoice { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>payment_batch</c>.</summary>
+    [JsonIgnore]
+    public PayoutBatch? PayoutBatch { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>refund</c>.</summary>
+    [JsonIgnore]
+    public Refund? Refund { get; private set; }
+
+    /// <summary>Set when the resource is of kind <c>subscription</c>.</summary>
+    [JsonIgnore]
+    public Subscription? Subscription { get; private set; }
+
+    /// <summary>Set when the resource is of a kind without a typed property here.</summary>
+    [JsonIgnore]
+    public Dictionary<string, dynamic>? Other { get; private set; }
 
     /// <summary>An array of request-related HATEOAS links.</summary>
     [JsonProperty("links")]

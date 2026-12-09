@@ -60,5 +60,5 @@ public class PurchaseUnit
 
     /// <summary>The error reason code and description that are the reason for the most recent order decline.</summary>
     [JsonProperty("most_recent_errors")]
-    public List<object>? MostRecentErrors { get; set; }
+    public List<Dictionary<string, dynamic>>? MostRecentErrors { get; set; }
 }

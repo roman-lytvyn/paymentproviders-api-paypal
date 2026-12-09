@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class MerchandizeDisputeProperties
 {
     /// <summary>The issue type.</summary>
-    /// <seealso cref="MerchandizeDisputePropertiesIssueType"/>
+    /// <seealso cref="DisputeIssueType"/>
     [JsonProperty("issue_type")]
     public string? IssueType { get; set; }
 

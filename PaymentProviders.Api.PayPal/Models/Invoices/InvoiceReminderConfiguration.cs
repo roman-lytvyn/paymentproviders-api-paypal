@@ -16,7 +16,7 @@ public class InvoiceReminderConfiguration
     public string? Type { get; set; }
 
     /// <summary>The status of the auto reminder configuration.</summary>
-    /// <seealso cref="ReminderStatus"/>
+    /// <seealso cref="ActivationStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

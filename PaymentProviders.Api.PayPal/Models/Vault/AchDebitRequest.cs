@@ -7,9 +7,9 @@ public class AchDebitRequest
 {
     /// <summary>The API caller can specify the verification intent when vaulting ACH.</summary>
     [JsonProperty("verification_intent")]
-    public object? VerificationIntent { get; set; }
+    public dynamic? VerificationIntent { get; set; }
 
     /// <summary>The API caller can specify the verification method when vaulting ACH.</summary>
     [JsonProperty("verification")]
-    public object? Verification { get; set; }
+    public dynamic? Verification { get; set; }
 }

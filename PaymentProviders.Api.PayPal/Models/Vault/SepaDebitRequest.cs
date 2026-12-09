@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class SepaDebitRequest
 {
     [JsonProperty("mandate_intent")]
-    public object? MandateIntent { get; set; }
+    public dynamic? MandateIntent { get; set; }
 
     /// <summary>Customizes the payer experience during the approval process for the payment.</summary>
     [JsonProperty("experience_context")]

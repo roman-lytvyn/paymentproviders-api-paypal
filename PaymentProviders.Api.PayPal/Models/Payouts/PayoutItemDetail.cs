@@ -6,11 +6,12 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class PayoutItemDetail
 {
     /// <summary>The ID type that identifies the payment receiver.</summary>
-    /// <seealso cref="RecipientEnum"/>
+    /// <seealso cref="PayoutRecipientType"/>
     [JsonProperty("recipient_type")]
     public string? RecipientType { get; set; }
 
     /// <summary>The currency and amount of payout item. Might be an integer for currencies like <c>JPY</c> that are not typically fractional or a decimal fraction for currencies like <c>TND</c> that are subdivided into thousandths. For the required number of decimal places for a currency code, see Currency codes - ISO 4217.</summary>
+    /// <seealso cref="PayPalCurrencies"/>
     [JsonProperty("amount")]
     public Currency? Amount { get; set; }
 
@@ -31,12 +32,12 @@ public class PayoutItemDetail
     public PayPalName? RecipientName { get; set; }
 
     /// <summary>The recipient wallet.</summary>
-    /// <seealso cref="RecipientWalletEnum"/>
+    /// <seealso cref="PayoutRecipientWallet"/>
     [JsonProperty("recipient_wallet")]
     public string? RecipientWallet { get; set; }
 
     /// <summary>The purpose of the transaction.</summary>
-    /// <seealso cref="PurposeEnum"/>
+    /// <seealso cref="PayoutPurpose"/>
     [JsonProperty("purpose")]
     public string? Purpose { get; set; }
 }

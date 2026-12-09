@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Money
 {
     /// <summary>The three-character ISO-4217 currency code that identifies the currency.</summary>
+    /// <seealso cref="PayPalCurrencies"/>
     [JsonProperty("currency_code")]
     public string? CurrencyCode { get; set; }
 

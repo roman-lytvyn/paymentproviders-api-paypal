@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class WebhooksListOptions
 {
     /// <summary>Filters the webhooks in the response by an <c>anchor_id</c> entity type.</summary>
-    /// <seealso cref="WebhooksListAnchorType"/>
+    /// <seealso cref="WebhookAnchorType"/>
     public string? AnchorType { get; set; }
 
     internal IDictionary<string, string> ToQuery() =>

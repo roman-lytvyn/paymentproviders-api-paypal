@@ -12,7 +12,7 @@ public class Plan
 
     /// <summary>Product details associated with any one-time product purchase.</summary>
     [JsonProperty("product")]
-    public object? Product { get; set; }
+    public dynamic? Product { get; set; }
 
     /// <summary>Price and currency for any one-time charges due at plan signup.</summary>
     [JsonProperty("one_time_charges")]

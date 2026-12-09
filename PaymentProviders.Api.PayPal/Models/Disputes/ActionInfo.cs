@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class ActionInfo
 {
     /// <summary>The action for which the evidence was requested or submitted.</summary>
-    /// <seealso cref="ActionInfoAction"/>
+    /// <seealso cref="DisputeAction"/>
     [JsonProperty("action")]
     public string? Action { get; set; }
 

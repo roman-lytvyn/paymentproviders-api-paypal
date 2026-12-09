@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Operation
 {
     /// <summary>The operation to enable for the customer. To enable the collection of the API permissions that you require to integrate with the customer, specify <c>API_INTEGRATION</c>. <c>BANK_ADDITION</c> is supported only for the US.</summary>
-    /// <seealso cref="OperationOperationValue"/>
+    /// <seealso cref="ReferralOperation"/>
     [JsonProperty("operation")]
     public string? OperationValue { get; set; }
 
@@ -17,7 +17,7 @@ public class Operation
 
     /// <summary>The preference details for offline onboarding without UI.</summary>
     [JsonProperty("offline_onboarding_preference")]
-    public Dictionary<string, object>? OfflineOnboardingPreference { get; set; }
+    public Dictionary<string, dynamic>? OfflineOnboardingPreference { get; set; }
 
     /// <summary>The details of the billing agreement between the partner and a seller.</summary>
     [JsonProperty("billing_agreement")]

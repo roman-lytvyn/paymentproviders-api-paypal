@@ -23,12 +23,12 @@ public class VenmoRequest
     public bool? PermitMultiplePaymentTokens { get; set; }
 
     /// <summary>The usage type associated with a digital wallet payment token.</summary>
-    /// <seealso cref="VenmoRequestUsageType"/>
+    /// <seealso cref="UsageType"/>
     [JsonProperty("usage_type")]
     public string? UsageType { get; set; }
 
     /// <summary>The customer type associated with a digital wallet payment token. This is to indicate whether the customer acting on the merchant / platform is either a business or a consumer.</summary>
-    /// <seealso cref="VenmoRequestCustomerType"/>
+    /// <seealso cref="CustomerType"/>
     [JsonProperty("customer_type")]
     public string? CustomerType { get; set; }
 
