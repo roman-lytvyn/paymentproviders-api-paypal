@@ -41,6 +41,8 @@ public class PayoutsTests : TestsBase
 			await Task.Delay(TimeSpan.FromSeconds(5));
 			cancelled = await Client.Payouts.CancelItemAsync(item);
 		}
+		if ((int)cancelled.StatusCode >= 500)
+			Assert.Inconclusive($"The sandbox could not cancel the payout item: {Describe(cancelled)}");
 		Ok(cancelled);
 	}
 }
