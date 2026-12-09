@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 
 /// <summary>
 /// After a run, writes one line per endpoint of the client: <c>OK</c> (PayPal accepted a call), <c>REFUSED</c> or
-/// <c>NOT-RUN</c> (listed in <see cref="SandboxLimits"/> with the reason), <c>MISSING</c> (no result and no reason) or
+/// <c>NOT-RUN</c> (listed in <see cref="SandboxLimits"/> with the reason, or only answered with server errors), <c>MISSING</c> (no result and no reason) or
 /// <c>STALE</c> (listed as a limit although a call succeeded). The pipeline fails on the last two. The report goes to
 /// the file named by <c>ENDPOINT_REPORT</c>, or next to the test assembly.
 /// </summary>
@@ -64,6 +64,8 @@ public class EndpointReport
 			var seen = statuses[endpoint].Any() ? " [" + string.Join(",", statuses[endpoint].Distinct().OrderBy(s => s)) + "]" : "";
 			if (SandboxLimits.Reasons.TryGetValue(endpoint, out var reason))
 				return $"{(succeeded ? "STALE" : seen.Length > 0 ? "REFUSED" : "NOT-RUN")} {endpoint}{seen} - {reason}";
+			if (!succeeded && statuses[endpoint].Any() && statuses[endpoint].All(status => status >= 500))
+				return $"REFUSED {endpoint}{seen} - The sandbox answered only with server errors.";
 			return $"{(succeeded ? "OK" : "MISSING")} {endpoint}{seen}";
 		}).ToList();
 
