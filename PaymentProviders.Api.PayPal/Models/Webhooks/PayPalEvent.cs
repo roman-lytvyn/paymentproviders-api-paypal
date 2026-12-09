@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 namespace PaymentProviders.Api.PayPal.Models;
 
 /// <summary>A webhook event notification.</summary>
+[JsonConverter(typeof(PayPalEventConverter))]
 public class PayPalEvent
 {
     /// <summary>The ID of the webhook event notification.</summary>
