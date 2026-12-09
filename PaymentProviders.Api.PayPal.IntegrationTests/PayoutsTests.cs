@@ -34,6 +34,13 @@ public class PayoutsTests : TestsBase
 		Assert.That(read.BatchHeader!.BatchStatus, Is.EqualTo(PayoutBatchStatus.Success), "The sandbox did not process the batch in time.");
 		var item = read.Items![0].PayoutItemId!;
 		Ok(await Client.Payouts.GetItemAsync(item));
-		Ok(await Client.Payouts.CancelItemAsync(item));
+		// The sandbox answers a cancellation with a 500 now and then, so a server error is tried again.
+		var cancelled = await Client.Payouts.CancelItemAsync(item);
+		for (var attempt = 0; attempt < 3 && (int)cancelled.StatusCode >= 500; attempt++)
+		{
+			await Task.Delay(TimeSpan.FromSeconds(5));
+			cancelled = await Client.Payouts.CancelItemAsync(item);
+		}
+		Ok(cancelled);
 	}
 }
