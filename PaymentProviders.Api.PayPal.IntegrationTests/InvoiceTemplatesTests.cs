@@ -25,6 +25,6 @@ public class InvoiceTemplatesTests : TestsBase
 	private static Template NewTemplate() => new()
 	{
 		Name = Unique("tpl")[..20],
-		TemplateInfo = new TemplateInfo { Detail = new TemplateDetail { CurrencyCode = "USD" } }
+		TemplateInfo = new TemplateInfo { Detail = new TemplateDetail { CurrencyCode = PayPalCurrencies.Usd } }
 	};
 }

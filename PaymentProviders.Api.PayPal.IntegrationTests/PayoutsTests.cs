@@ -15,23 +15,23 @@ public class PayoutsTests : TestsBase
 			{
 				new()
 				{
-					RecipientType = "EMAIL",
+					RecipientType = PayoutRecipientType.Email,
 					// Nobody has an account with this address, so the payout stays unclaimed.
 					Receiver = Unique("nobody") + "@example.com",
-					Amount = new Currency { CurrencyValue = "USD", Value = "1.00" },
+					Amount = new Currency { CurrencyValue = PayPalCurrencies.Usd, Value = "1.00" },
 					SenderItemId = "1"
 				}
 			}
 		})).Value!.BatchHeader!.PayoutBatchId!;
 
 		var read = Ok(await Client.Payouts.GetAsync(batch)).Value!;
-		for (var attempt = 0; attempt < 36 && read.BatchHeader!.BatchStatus != "SUCCESS"; attempt++)
+		for (var attempt = 0; attempt < 36 && read.BatchHeader!.BatchStatus != PayoutBatchStatus.Success; attempt++)
 		{
 			await Task.Delay(TimeSpan.FromSeconds(5));
 			read = Ok(await Client.Payouts.GetAsync(batch)).Value!;
 		}
 
-		Assert.That(read.BatchHeader!.BatchStatus, Is.EqualTo("SUCCESS"), "The sandbox did not process the batch in time.");
+		Assert.That(read.BatchHeader!.BatchStatus, Is.EqualTo(PayoutBatchStatus.Success), "The sandbox did not process the batch in time.");
 		var item = read.Items![0].PayoutItemId!;
 		Ok(await Client.Payouts.GetItemAsync(item));
 		Ok(await Client.Payouts.CancelItemAsync(item));

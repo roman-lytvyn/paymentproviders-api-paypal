@@ -14,7 +14,7 @@ public class OrdersTests : TestsBase
 			Intent = CheckoutPaymentIntent.Capture,
 			PurchaseUnits = new List<PurchaseUnitRequest>
 			{
-				new() { Amount = new AmountWithBreakdown { CurrencyCode = "USD", Value = "10.00" } }
+				new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Usd, Value = "10.00" } }
 			}
 		}, new PayPalRequestOptions { RequestId = Guid.NewGuid().ToString(), Prefer = "return=representation" });
 
@@ -33,7 +33,7 @@ public class OrdersTests : TestsBase
 			Intent = CheckoutPaymentIntent.Capture,
 			PurchaseUnits = new List<PurchaseUnitRequest>
 			{
-				new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+				new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Eur, Value = "12.50" } }
 			}
 		});
 
@@ -50,7 +50,7 @@ public class OrdersTests : TestsBase
 			Intent = CheckoutPaymentIntent.Capture,
 			PurchaseUnits = new List<PurchaseUnitRequest>
 			{
-				new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+				new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Eur, Value = "12.50" } }
 			},
 			PaymentSource = new PaymentSource
 			{
@@ -89,7 +89,7 @@ public class OrdersTests : TestsBase
 			Intent = CheckoutPaymentIntent.Authorize,
 			PurchaseUnits = new List<PurchaseUnitRequest>
 			{
-				new() { ReferenceId = "unit1", Amount = new AmountWithBreakdown { CurrencyCode = "USD", Value = "10.00" } }
+				new() { ReferenceId = "unit1", Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Usd, Value = "10.00" } }
 			}
 		}, new PayPalRequestOptions { RequestId = Unique("order") })).Value!.Id!;
 
@@ -107,7 +107,7 @@ public class OrdersTests : TestsBase
 		}));
 		Refused(await Client.Orders.AuthorizeAsync(id), HttpStatusCode.UnprocessableEntity, issue: "ORDER_NOT_APPROVED");
 		Refused(await Client.Orders.CaptureAsync(id), HttpStatusCode.UnprocessableEntity, issue: "ACTION_DOES_NOT_MATCH_INTENT");
-		Refused(await Client.Orders.AddTrackingAsync(id, new OrderTrackerRequest { TrackingNumber = "TRACK1", Carrier = "UPS", CaptureId = "MISSING123" }),
+		Refused(await Client.Orders.AddTrackingAsync(id, new OrderTrackerRequest { TrackingNumber = "TRACK1", Carrier = ShipmentCarrier.Ups, CaptureId = "MISSING123" }),
 			HttpStatusCode.UnprocessableEntity, issue: "CAPTURE_ID_NOT_FOUND");
 		Refused(await Client.Orders.UpdateTrackingAsync(id, "MISSING123",
 			new List<Patch> { new() { Op = PatchOp.Replace, Path = "/status", Value = "CANCELLED" } }), HttpStatusCode.InternalServerError);

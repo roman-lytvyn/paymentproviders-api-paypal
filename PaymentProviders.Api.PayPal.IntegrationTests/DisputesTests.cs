@@ -17,7 +17,7 @@ public class DisputesTests : TestsBase
 	[Test]
 	public async Task ActionsOnAnUnknownDisputeAreRefused()
 	{
-		var evidence = new DisputeEvidenceRequest { Evidences = new List<Evidence> { new() { EvidenceType = "PROOF_OF_FULFILLMENT", Notes = "Sent" } } };
+		var evidence = new DisputeEvidenceRequest { Evidences = new List<Evidence> { new() { EvidenceType = EvidenceType.ProofOfFulfillment, Notes = "Sent" } } };
 
 		NotFound(await Client.Disputes.GetAsync(Missing));
 		NotFound(await Client.Disputes.ProvideEvidenceAsync(Missing, evidence, Files()));
@@ -26,9 +26,9 @@ public class DisputesTests : TestsBase
 		NotFound(await Client.Disputes.SendMessageAsync(Missing, new SendMessageRequest { Message = "Hello" }, Files()));
 		NotFound(await Client.Disputes.AcknowledgeReturnItemAsync(Missing, new AcknowledgeReturnItemRequest { Note = "Received" }));
 		NotFound(await Client.Disputes.ProvideSupportingInfoAsync(Missing, new SupportingInfoRequest { Notes = "More" }));
-		NotFound(await Client.Disputes.AdjudicateAsync(Missing, new Adjudicate { AdjudicationOutcome = "BUYER_FAVOR" }));
-		NotFound(await Client.Disputes.RequireEvidenceAsync(Missing, new RequireEvidence { Action = "BUYER_EVIDENCE" }));
-		NotFound(await Client.Disputes.MakeOfferAsync(Missing, new MakeOffer { Note = "Offer", OfferType = "REFUND", OfferAmount = Usd("1.00") }));
+		NotFound(await Client.Disputes.AdjudicateAsync(Missing, new Adjudicate { AdjudicationOutcome = AdjudicationOutcome.BuyerFavor }));
+		NotFound(await Client.Disputes.RequireEvidenceAsync(Missing, new RequireEvidence { Action = RequireEvidenceAction.BuyerEvidence }));
+		NotFound(await Client.Disputes.MakeOfferAsync(Missing, new MakeOffer { Note = "Offer", OfferType = OfferType.Refund, OfferAmount = Usd("1.00") }));
 		Refused(await Client.Disputes.PatchAsync(Missing, new List<Patch> { new() { Op = PatchOp.Add, Path = "/communication_details", Value = "x" } }),
 			HttpStatusCode.BadRequest, issue: "OPERATION_NOT_SUPPORTED");
 		Refused(await Client.Disputes.EscalateAsync(Missing, new Escalate { Note = "Escalate" }),

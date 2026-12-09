@@ -8,47 +8,47 @@ public class LinkSchema
 {
     /// <summary>Any additional items.</summary>
     [JsonProperty("additionalItems")]
-    public Dictionary<string, object>? AdditionalItems { get; set; }
+    public Dictionary<string, dynamic>? AdditionalItems { get; set; }
 
     /// <summary>The dependencies.</summary>
     [JsonProperty("dependencies")]
-    public Dictionary<string, object>? Dependencies { get; set; }
+    public Dictionary<string, dynamic>? Dependencies { get; set; }
 
     /// <summary>An item.</summary>
     [JsonProperty("items")]
-    public Dictionary<string, object>? Items { get; set; }
+    public Dictionary<string, dynamic>? Items { get; set; }
 
     /// <summary>Definitions.</summary>
     [JsonProperty("definitions")]
-    public Dictionary<string, object>? Definitions { get; set; }
+    public Dictionary<string, dynamic>? Definitions { get; set; }
 
     /// <summary>The pattern properties.</summary>
     [JsonProperty("patternProperties")]
-    public Dictionary<string, object>? PatternProperties { get; set; }
+    public Dictionary<string, dynamic>? PatternProperties { get; set; }
 
     /// <summary>The properties.</summary>
     [JsonProperty("properties")]
-    public Dictionary<string, object>? Properties { get; set; }
+    public Dictionary<string, dynamic>? Properties { get; set; }
 
     /// <summary>An array of sub-schemas. The data must validate against all sub-schemas.</summary>
     [JsonProperty("allOf")]
-    public List<Dictionary<string, object>>? AllOf { get; set; }
+    public List<Dictionary<string, dynamic>>? AllOf { get; set; }
 
     /// <summary>An array of sub-schemas. The data must validate against one or more sub-schemas.</summary>
     [JsonProperty("anyOf")]
-    public List<Dictionary<string, object>>? AnyOf { get; set; }
+    public List<Dictionary<string, dynamic>>? AnyOf { get; set; }
 
     /// <summary>An array of sub-schemas. The data must validate against one sub-schema.</summary>
     [JsonProperty("oneOf")]
-    public List<Dictionary<string, object>>? OneOf { get; set; }
+    public List<Dictionary<string, dynamic>>? OneOf { get; set; }
 
     /// <summary>Not.</summary>
     [JsonProperty("not")]
-    public Dictionary<string, object>? Not { get; set; }
+    public Dictionary<string, dynamic>? Not { get; set; }
 
     /// <summary>An array of links.</summary>
     [JsonProperty("links")]
-    public List<Dictionary<string, object>>? Links { get; set; }
+    public List<Dictionary<string, dynamic>>? Links { get; set; }
 
     /// <summary>The fragment resolution.</summary>
     [JsonProperty("fragmentResolution")]

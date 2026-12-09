@@ -11,7 +11,7 @@ public class ProductDetails
     public string? Description { get; set; }
 
     /// <summary>Indicates whether the product was, or was not, received or returned.</summary>
-    /// <seealso cref="ProductDetailsProductReceived"/>
+    /// <seealso cref="ProductReceived"/>
     [JsonProperty("product_received")]
     public string? ProductReceived { get; set; }
 

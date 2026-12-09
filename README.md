@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fpaypal?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paypal/-/pipelines)
+[![endpoints](https://git.lytvyn.org/payments/api/paypal/-/jobs/artifacts/main/raw/TestResults/endpoints.svg?job=integration-tests)](https://git.lytvyn.org/payments/api/paypal/-/blob/main/PaymentProviders.Api.PayPal.IntegrationTests/SandboxLimits.cs)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.PayPal)](https://www.nuget.org/packages/PaymentProviders.Api.PayPal)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/paypal/-/blob/main/LICENSE)
@@ -35,7 +36,7 @@ var order = await paypal.Orders.CreateAsync(new OrderRequest
     Intent = CheckoutPaymentIntent.Capture,
     PurchaseUnits = new List<PurchaseUnitRequest>
     {
-        new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+        new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Eur, Value = "12.50" } }
     }
 });
 
@@ -74,7 +75,7 @@ var order = await paypal.Orders.CreateAsync(new OrderRequest
     Intent = CheckoutPaymentIntent.Capture,
     PurchaseUnits = new List<PurchaseUnitRequest>
     {
-        new() { Amount = new AmountWithBreakdown { CurrencyCode = "EUR", Value = "12.50" } }
+        new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Eur, Value = "12.50" } }
     },
     PaymentSource = new PaymentSource
     {
@@ -83,7 +84,9 @@ var order = await paypal.Orders.CreateAsync(new OrderRequest
             ExperienceContext = new PaypalWalletExperienceContext
             {
                 ReturnUrl = "https://example.com/thank-you",
-                CancelUrl = "https://example.com/cart"
+                CancelUrl = "https://example.com/cart",
+                ShippingPreference = ShippingPreference.NoShipping,
+                UserAction = PaypalWalletUserAction.PayNow
             }
         }
     }
@@ -105,7 +108,7 @@ A request ID makes a repeated request return the first refund instead of paying 
 ```csharp
 var refund = await paypal.Captures.RefundAsync(
     captureId,
-    new RefundRequest { Amount = new Money { CurrencyCode = "EUR", Value = "5.00" } }, // leave Amount out to refund everything
+    new RefundRequest { Amount = new Money { CurrencyCode = PayPalCurrencies.Eur, Value = "5.00" } }, // leave Amount out to refund everything
     new PayPalRequestOptions { RequestId = $"refund-{orderNumber}" });
 ```
 
@@ -191,6 +194,19 @@ app.MapPost("/paypal/events", async (HttpRequest request) =>
 
 `webhookId` is the ID PayPal shows for your webhook. To let PayPal check the signature instead, call
 `paypal.Webhooks.VerifySignatureAsync(headers, webhookId, body)`.
+
+Compare the event type with the constants in `PayPalEventTypes`, for example `PayPalEventTypes.CheckoutOrderApproved`.
+
+## Constants for fixed values
+
+The properties stay strings, so a value PayPal adds later still reaches you. The known values come as constants:
+
+- `PayPalCurrencies` lists the currencies PayPal accepts, `PayPalCountries` the countries it supports and
+  `PayPalEventTypes` the webhook events.
+- Every other property with a fixed set of values has a class named after what it holds, for example
+  `OrderStatus`, `OrderUserAction`, `PlanStatus` or `CardNetwork`. Properties that share the same values share the class.
+
+The documentation of each property links to its class.
 
 ## Logging
 

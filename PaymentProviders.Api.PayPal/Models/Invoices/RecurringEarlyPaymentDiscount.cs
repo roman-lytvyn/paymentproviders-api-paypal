@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RecurringEarlyPaymentDiscount
 {
     /// <summary>The condition, relative to each occurrence's issue date, before which payment must be made to qualify for the discount.</summary>
-    /// <seealso cref="ConditionalRuleRelativeConditions"/>
+    /// <seealso cref="ConditionalRuleRelativeCondition"/>
     [JsonProperty("condition")]
     public string? Condition { get; set; }
 

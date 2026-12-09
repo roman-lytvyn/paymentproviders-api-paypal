@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class Shipping
 {
     /// <summary>The method used to calculate shipping costs.</summary>
-    /// <seealso cref="ShippingTypeValues"/>
+    /// <seealso cref="PaymentLinkShippingType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

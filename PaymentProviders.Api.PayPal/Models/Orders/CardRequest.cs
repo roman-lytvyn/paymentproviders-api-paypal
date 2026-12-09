@@ -30,7 +30,7 @@ public class CardRequest
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response. DEPRECATED See type</summary>
-    /// <seealso cref="CardRequestCardType"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("card_type")]
     public string? CardType { get; set; }
 
@@ -40,7 +40,7 @@ public class CardRequest
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="CardRequestBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

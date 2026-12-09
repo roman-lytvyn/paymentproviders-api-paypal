@@ -11,7 +11,7 @@ public class ExchangeRatesTests : TestsBase
 	{
 		Refused(await Client.ExchangeRates.QuoteAsync(new QuoteExchangeRatesRequest
 		{
-			QuoteItems = new List<QuoteItem> { new() { BaseCurrency = "USD", BaseAmount = "10.00", QuoteCurrency = "EUR" } }
+			QuoteItems = new List<QuoteItem> { new() { BaseCurrency = PayPalCurrencies.Usd, BaseAmount = "10.00", QuoteCurrency = PayPalCurrencies.Eur } }
 		}), HttpStatusCode.UnprocessableEntity, issue: "CONTRACT_NOT_FOUND");
 	}
 }

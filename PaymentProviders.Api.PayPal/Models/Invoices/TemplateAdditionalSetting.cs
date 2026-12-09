@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TemplateAdditionalSetting
 {
     /// <summary>Indicates which field or section of the invoice template this display preference applies to, as defined in <c>template_additional_settings_field.json</c>.</summary>
-    /// <seealso cref="TemplateAdditionalSettingsField"/>
+    /// <seealso cref="InvoiceAdditionalField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

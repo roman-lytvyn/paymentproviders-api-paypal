@@ -14,7 +14,7 @@ public class NetworkTransaction
     public string? Date { get; set; }
 
     /// <summary>Name of the card network through which the transaction was routed.</summary>
-    /// <seealso cref="NetworkTransactionNetwork"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("network")]
     public string? Network { get; set; }
 

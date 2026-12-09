@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TrackingInfo
 {
     /// <summary>The name of the shipment carrier for the transaction for this dispute.</summary>
-    /// <seealso cref="TrackingInfoCarrierName"/>
+    /// <seealso cref="TrackingCarrier"/>
     [JsonProperty("carrier_name")]
     public string? CarrierName { get; set; }
 

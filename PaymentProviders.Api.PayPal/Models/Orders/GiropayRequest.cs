@@ -10,6 +10,7 @@ public class GiropayRequest
     public string? Name { get; set; }
 
     /// <summary>The two-character ISO 3166-1 country code.</summary>
+    /// <seealso cref="PayPalCountries"/>
     [JsonProperty("country_code")]
     public string? CountryCode { get; set; }
 

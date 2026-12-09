@@ -18,7 +18,7 @@ public class ProductCreateRequest
     public string? Description { get; set; }
 
     /// <summary>The product type. Indicates whether the product is physical or digital goods, or a service.</summary>
-    /// <seealso cref="ProductCreateRequestType"/>
+    /// <seealso cref="ProductType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

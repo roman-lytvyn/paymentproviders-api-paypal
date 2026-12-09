@@ -22,7 +22,7 @@ public class GooglePayDecryptedTokenData
     public GooglePayCard? Card { get; set; }
 
     /// <summary>Authentication Method which is used for the card transaction.</summary>
-    /// <seealso cref="GooglePayDecryptedTokenDataAuthenticationMethod"/>
+    /// <seealso cref="GooglePayAuthenticationMethod"/>
     [JsonProperty("authentication_method")]
     public string? AuthenticationMethod { get; set; }
 

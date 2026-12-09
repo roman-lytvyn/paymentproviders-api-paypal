@@ -10,7 +10,7 @@ public class PaymentMethodsTests : TestsBase
 	{
 		Ok(await Client.PaymentMethods.FindEligibleAsync(new FindEligibleMethodsRequest
 		{
-			PurchaseUnits = new List<EligibilityPurchaseUnitRequest> { new() { Amount = new AmountWithBreakdown { CurrencyCode = "USD", Value = "10.00" } } }
+			PurchaseUnits = new List<EligibilityPurchaseUnitRequest> { new() { Amount = new AmountWithBreakdown { CurrencyCode = PayPalCurrencies.Usd, Value = "10.00" } } }
 		}));
 	}
 }

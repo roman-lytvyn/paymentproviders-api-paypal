@@ -39,7 +39,7 @@ public class ReferralData
     public List<Operation>? Operations { get; set; }
 
     /// <summary>An array of PayPal products to which the partner wants to onboard the customer.</summary>
-    /// <seealso cref="ReferralDataProducts"/>
+    /// <seealso cref="ReferralProduct"/>
     [JsonProperty("products")]
     public List<string>? Products { get; set; }
 
@@ -50,7 +50,7 @@ public class ReferralData
 
     /// <summary>An array of dependent processes.</summary>
     [JsonProperty("outside_process_dependencies")]
-    public List<object>? OutsideProcessDependencies { get; set; }
+    public List<dynamic>? OutsideProcessDependencies { get; set; }
 
     /// <summary>An array of all consents that the partner has received from this seller. If <c>SHARE_DATA_CONSENT</c> is not granted, PayPal does not store customer data.</summary>
     [JsonProperty("legal_consents")]

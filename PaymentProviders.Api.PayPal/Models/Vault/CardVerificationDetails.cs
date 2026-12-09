@@ -17,7 +17,7 @@ public class CardVerificationDetails
     public string? Date { get; set; }
 
     /// <summary>DEPRECATED. This field is DEPRECATED. Please find the network data in the 'network' field under the 'network_transaction_reference' object instead of the 'verification' object.</summary>
-    /// <seealso cref="CardVerificationDetailsNetwork"/>
+    /// <seealso cref="CardBrand"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("network")]
     public string? Network { get; set; }
@@ -38,5 +38,5 @@ public class CardVerificationDetails
     /// <summary>DEPRECATED. This field is DEPRECATED. Please find the 3D secure authentication data in the 'three_d_secure' object under the 'authentication_result' object instead of the 'verification' object.</summary>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("three_d_secure")]
-    public object? ThreeDSecure { get; set; }
+    public dynamic? ThreeDSecure { get; set; }
 }

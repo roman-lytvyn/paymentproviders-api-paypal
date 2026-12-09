@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RuleExpiryTerms
 {
     /// <summary>Defines the time-based condition that triggers the application of this conditional rule. This is expressed as a period relative to either the invoice issue date (for early payment discounts) or the invoice due date (for auto-cancellation). If the value is 'SPECIFIC_DATE', the 'condition_rule_end_date' field must be provided to specify the exact date.</summary>
-    /// <seealso cref="ConditionalRuleConditions"/>
+    /// <seealso cref="ConditionalRuleCondition"/>
     [JsonProperty("rule_expiry_condition")]
     public string? RuleExpiryCondition { get; set; }
 

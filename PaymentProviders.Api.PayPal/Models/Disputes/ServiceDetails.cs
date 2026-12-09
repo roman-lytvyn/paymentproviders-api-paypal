@@ -11,7 +11,7 @@ public class ServiceDetails
     public string? Description { get; set; }
 
     /// <summary>Indicates whether the service was started or cancelled.</summary>
-    /// <seealso cref="ServiceDetailsServiceStarted"/>
+    /// <seealso cref="ServiceStarted"/>
     [JsonProperty("service_started")]
     public string? ServiceStarted { get; set; }
 
@@ -20,7 +20,7 @@ public class ServiceDetails
     public string? Note { get; set; }
 
     /// <summary>An array of sub-reasons for the service issue.</summary>
-    /// <seealso cref="DefinitionsSubReasons"/>
+    /// <seealso cref="DisputeItemSubReason"/>
     [JsonProperty("sub_reasons")]
     public List<string>? SubReasons { get; set; }
 

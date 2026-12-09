@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class RestApiIntegration
 {
     /// <summary>The REST-credential integration method.</summary>
-    /// <seealso cref="RestApiIntegrationIntegrationMethod"/>
+    /// <seealso cref="RestApiIntegrationMethod"/>
     [JsonProperty("integration_method")]
     public string? IntegrationMethod { get; set; }
 
@@ -15,7 +15,7 @@ public class RestApiIntegration
     public string? IntegrationChannel { get; set; }
 
     /// <summary>The type of REST-endpoint integration. To integrate with Braintree v.zero for PayPal REST endpoints, specify <c>third_party_details</c>.</summary>
-    /// <seealso cref="RestApiIntegrationIntegrationType"/>
+    /// <seealso cref="RestApiIntegrationType"/>
     [JsonProperty("integration_type")]
     public string? IntegrationType { get; set; }
 

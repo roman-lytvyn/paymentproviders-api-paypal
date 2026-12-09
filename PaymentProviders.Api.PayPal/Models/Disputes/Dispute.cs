@@ -42,7 +42,7 @@ public class Dispute
 
     /// <summary>Policy that determines whether the fee needs to be charged, retained or returned while moving the money as part of dispute process.</summary>
     [JsonProperty("fee_policy")]
-    public Dictionary<string, object>? FeePolicy { get; set; }
+    public Dictionary<string, dynamic>? FeePolicy { get; set; }
 
     /// <summary>The code that identifies the reason for the credit card chargeback. Each card issuer follows their own standards for defining reason type, code, and its format. For more details about the external reason code, see the card issue site. Available for only unbranded transactions.</summary>
     [JsonProperty("external_reason_code")]

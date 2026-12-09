@@ -7,7 +7,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TransferMethod
 {
     /// <summary>Transfer Method type.</summary>
-    /// <seealso cref="TransferMethodTransferMethodType"/>
+    /// <seealso cref="TransferMethodType"/>
     [JsonProperty("transfer_method_type")]
     public string? TransferMethodType { get; set; }
 

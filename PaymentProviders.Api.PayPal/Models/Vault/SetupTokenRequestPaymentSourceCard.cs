@@ -22,7 +22,7 @@ public class SetupTokenRequestPaymentSourceCard
     public string? SecurityCode { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="SetupTokenRequestPaymentSourceCardBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
@@ -31,7 +31,7 @@ public class SetupTokenRequestPaymentSourceCard
     public SetupTokenRequestPaymentSourceCardBillingAddress? BillingAddress { get; set; }
 
     /// <summary>The API caller can opt in to verify the payment token through PayPal offered verification services (e.g. Smart Dollar Auth, 3DS).</summary>
-    /// <seealso cref="SetupTokenRequestPaymentSourceCardVerificationMethod"/>
+    /// <seealso cref="SetupTokenCardVerificationMethod"/>
     [JsonProperty("verification_method")]
     public string? VerificationMethod { get; set; }
 
@@ -40,5 +40,5 @@ public class SetupTokenRequestPaymentSourceCard
     public CardExperienceContext? ExperienceContext { get; set; }
 
     [JsonProperty("network_transaction_reference")]
-    public object? NetworkTransactionReference { get; set; }
+    public dynamic? NetworkTransactionReference { get; set; }
 }

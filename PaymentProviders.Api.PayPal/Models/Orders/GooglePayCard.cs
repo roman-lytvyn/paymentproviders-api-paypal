@@ -27,7 +27,7 @@ public class GooglePayCard
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="GooglePayCardBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

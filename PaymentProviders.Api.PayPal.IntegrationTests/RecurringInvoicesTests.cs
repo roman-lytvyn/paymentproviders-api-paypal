@@ -51,12 +51,12 @@ public class RecurringInvoicesTests : TestsBase
 		PlanDetail = new InvoicePlan
 		{
 			TotalCycles = 3,
-			Frequency = new PlanFrequency { IntervalUnit = "MONTH", IntervalCount = 1 },
+			Frequency = new PlanFrequency { IntervalUnit = FrequencyIntervalUnit.Month, IntervalCount = 1 },
 			StartSeriesDate = DateTime.UtcNow.AddDays(10).ToString("yyyy-MM-dd")
 		},
 		RecurringInfo = new RecurringInfo
 		{
-			Detail = new RecurringSeriesDetail { CurrencyCode = "USD" },
+			Detail = new RecurringSeriesDetail { CurrencyCode = PayPalCurrencies.Usd },
 			PrimaryRecipients = new List<RecipientInfo> { new() { BillingInfo = new BillingInfo { EmailAddress = "jane.doe@example.com" } } },
 			Items = new List<InvoiceItem> { new() { Name = "Test item", Quantity = "1", UnitAmount = Usd("10.00") } }
 		}

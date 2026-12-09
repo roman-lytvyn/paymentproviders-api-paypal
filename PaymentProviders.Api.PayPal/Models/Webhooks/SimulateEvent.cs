@@ -14,6 +14,7 @@ public class SimulateEvent
     public string? Url { get; set; }
 
     /// <summary>The event name. Specify one of the subscribed events. For each request, provide only one event.</summary>
+    /// <seealso cref="PayPalEventTypes"/>
     [JsonProperty("event_type")]
     public string? EventType { get; set; }
 

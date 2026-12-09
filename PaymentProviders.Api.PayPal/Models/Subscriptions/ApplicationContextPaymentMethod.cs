@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class ApplicationContextPaymentMethod
 {
     /// <summary>The merchant-preferred payment methods.</summary>
-    /// <seealso cref="PayeePaymentMethodPreference"/>
+    /// <seealso cref="PaymentMethodPreference"/>
     [JsonProperty("payee_preferred")]
     public string? PayeePreferred { get; set; }
 }

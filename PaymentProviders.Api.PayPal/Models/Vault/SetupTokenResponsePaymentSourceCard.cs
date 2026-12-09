@@ -13,7 +13,7 @@ public class SetupTokenResponsePaymentSourceCard
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="SetupTokenResponsePaymentSourceCardBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

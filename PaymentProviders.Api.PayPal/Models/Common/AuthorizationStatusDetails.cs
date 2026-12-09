@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class AuthorizationStatusDetails
 {
     /// <summary>The reason why the authorized status is <c>PENDING</c>.</summary>
-    /// <seealso cref="AuthorizationStatusDetailsReason"/>
+    /// <seealso cref="AuthorizationStatusReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 }

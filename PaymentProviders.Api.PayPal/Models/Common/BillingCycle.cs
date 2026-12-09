@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class BillingCycle
 {
     /// <summary>The tenure type of the billing cycle identifies if the billing cycle is a trial(free or discounted) or regular billing cycle.</summary>
-    /// <seealso cref="BillingCycleTenureType"/>
+    /// <seealso cref="TenureType"/>
     [JsonProperty("tenure_type")]
     public string? TenureType { get; set; }
 
@@ -28,5 +28,5 @@ public class BillingCycle
 
     /// <summary>The frequency details for this billing cycle.</summary>
     [JsonProperty("frequency")]
-    public object? Frequency { get; set; }
+    public Frequency? Frequency { get; set; }
 }

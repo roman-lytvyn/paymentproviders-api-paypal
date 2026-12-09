@@ -22,7 +22,7 @@ public class DefinitionsPaymentSourceCard
     public string? SecurityCode { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="DefinitionsPaymentSourceCardBrand"/>
+    /// <seealso cref="CardBrand"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
@@ -31,5 +31,5 @@ public class DefinitionsPaymentSourceCard
     public DefinitionsPaymentSourceCardBillingAddress? BillingAddress { get; set; }
 
     [JsonProperty("network_transaction_reference")]
-    public object? NetworkTransactionReference { get; set; }
+    public dynamic? NetworkTransactionReference { get; set; }
 }

@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CaptureStatusDetails
 {
     /// <summary>The reason why the captured payment status is <c>PENDING</c> or <c>DENIED</c>.</summary>
-    /// <seealso cref="CaptureStatusDetailsReason"/>
+    /// <seealso cref="CaptureStatusReason"/>
     [JsonProperty("reason")]
     public string? Reason { get; set; }
 }

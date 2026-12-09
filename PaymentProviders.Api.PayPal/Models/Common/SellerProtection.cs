@@ -12,7 +12,7 @@ public class SellerProtection
     public string? Status { get; set; }
 
     /// <summary>An array of conditions that are covered for the transaction.</summary>
-    /// <seealso cref="SellerProtectionDisputeCategories"/>
+    /// <seealso cref="SellerProtectionDisputeCategory"/>
     [JsonProperty("dispute_categories")]
     public List<string>? DisputeCategories { get; set; }
 }

@@ -11,12 +11,12 @@ public class StoredPaymentSource
     public string? PaymentInitiator { get; set; }
 
     /// <summary>Indicates the type of the stored payment_source payment.</summary>
-    /// <seealso cref="StoredPaymentSourcePaymentType"/>
+    /// <seealso cref="StoredCredentialPaymentType"/>
     [JsonProperty("payment_type")]
     public string? PaymentType { get; set; }
 
     /// <summary>Indicates if this is a <c>first</c> or <c>subsequent</c> payment using a stored payment source (also referred to as stored credential or card on file).</summary>
-    /// <seealso cref="StoredPaymentSourceUsageType"/>
+    /// <seealso cref="StoredCredentialUsage"/>
     [JsonProperty("usage")]
     public string? Usage { get; set; }
 

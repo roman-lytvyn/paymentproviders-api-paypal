@@ -11,7 +11,7 @@ public class VenmoVaultResponse
     public string? Id { get; set; }
 
     /// <summary>The vault status.</summary>
-    /// <seealso cref="VenmoVaultResponseStatus"/>
+    /// <seealso cref="VaultStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

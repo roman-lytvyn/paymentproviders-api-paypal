@@ -14,7 +14,7 @@ public class LinkDescription
     public string? Rel { get; set; }
 
     /// <summary>The HTTP method required to make the related call.</summary>
-    /// <seealso cref="LinkDescriptionMethod"/>
+    /// <seealso cref="LinkHttpMethod"/>
     [JsonProperty("method")]
     public string? Method { get; set; }
 

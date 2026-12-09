@@ -14,7 +14,7 @@ public class Connection
     public string? LastSyncTime { get; set; }
 
     /// <summary>The status of the last sync. This property supports Unicode.</summary>
-    /// <seealso cref="ConnectionLastSyncStatus"/>
+    /// <seealso cref="ConnectionSyncStatus"/>
     [JsonProperty("last_sync_status")]
     public string? LastSyncStatus { get; set; }
 }

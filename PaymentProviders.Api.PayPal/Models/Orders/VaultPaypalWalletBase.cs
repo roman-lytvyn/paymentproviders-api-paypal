@@ -14,7 +14,7 @@ public class VaultPaypalWalletBase
     public string? Description { get; set; }
 
     /// <summary>Expected business/pricing model for the billing agreement.</summary>
-    /// <seealso cref="VaultPaypalWalletBaseUsagePattern"/>
+    /// <seealso cref="UsagePattern"/>
     [JsonProperty("usage_pattern")]
     public string? UsagePattern { get; set; }
 
@@ -23,12 +23,12 @@ public class VaultPaypalWalletBase
     public ShippingDetail? Shipping { get; set; }
 
     /// <summary>The usage type associated with the PayPal payment token.</summary>
-    /// <seealso cref="VaultPaypalWalletBaseUsageType"/>
+    /// <seealso cref="UsageType"/>
     [JsonProperty("usage_type")]
     public string? UsageType { get; set; }
 
     /// <summary>The customer type associated with the PayPal payment token. This is to indicate whether the customer acting on the merchant / platform is either a business or a consumer.</summary>
-    /// <seealso cref="VaultPaypalWalletBaseCustomerType"/>
+    /// <seealso cref="CustomerType"/>
     [JsonProperty("customer_type")]
     public string? CustomerType { get; set; }
 

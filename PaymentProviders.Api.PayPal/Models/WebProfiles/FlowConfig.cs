@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class FlowConfig
 {
     /// <summary>The type of landing page to display on the PayPal site for user checkout. To use the non-PayPal account landing page, set to <c>Billing</c>. To use the PayPal account login landing page, set to <c>Login</c>.</summary>
-    /// <seealso cref="FlowConfigLandingPageType"/>
+    /// <seealso cref="FlowLandingPage"/>
     [JsonProperty("landing_page_type")]
     public string? LandingPageType { get; set; }
 
@@ -19,7 +19,7 @@ public class FlowConfig
     public string? UserAction { get; set; }
 
     /// <summary>The HTTP method to use to redirect the customer to a return URL. Value is <c>GET</c> or <c>POST</c>.</summary>
-    /// <seealso cref="FlowConfigReturnUriHttpMethod"/>
+    /// <seealso cref="ReturnUriHttpMethod"/>
     [JsonProperty("return_uri_http_method")]
     public string? ReturnUriHttpMethod { get; set; }
 }

@@ -70,7 +70,7 @@ public class Userinfo
     public bool? VerifiedAccount { get; set; }
 
     /// <summary>The account type.</summary>
-    /// <seealso cref="UserinfoAccountType"/>
+    /// <seealso cref="UserAccountType"/>
     [JsonProperty("account_type")]
     public string? AccountType { get; set; }
 

@@ -11,7 +11,7 @@ public class VaultResponse
     public string? Id { get; set; }
 
     /// <summary>The vault status.</summary>
-    /// <seealso cref="VaultResponseStatus"/>
+    /// <seealso cref="VaultStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

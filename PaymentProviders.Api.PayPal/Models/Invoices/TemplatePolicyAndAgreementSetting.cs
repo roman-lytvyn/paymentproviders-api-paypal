@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class TemplatePolicyAndAgreementSetting
 {
     /// <summary>The field name for which to map corresponding display preferences.</summary>
-    /// <seealso cref="TemplatePolicyAndAgreementSettingsField"/>
+    /// <seealso cref="InvoicePolicyField"/>
     [JsonProperty("field_name")]
     public string? FieldName { get; set; }
 

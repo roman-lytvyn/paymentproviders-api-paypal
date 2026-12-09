@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class MobileWebContext
 {
     /// <summary>Merchant preference on how the buyer can navigate back to merchant website post approving the transaction on the PayPal App.</summary>
-    /// <seealso cref="MobileWebContextReturnFlow"/>
+    /// <seealso cref="ReturnFlow"/>
     [JsonProperty("return_flow")]
     public string? ReturnFlow { get; set; }
 

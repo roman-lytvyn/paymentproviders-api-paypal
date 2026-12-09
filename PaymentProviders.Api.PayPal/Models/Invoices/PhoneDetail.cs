@@ -18,7 +18,7 @@ public class PhoneDetail
     public string? ExtensionNumber { get; set; }
 
     /// <summary>The phone type.</summary>
-    /// <seealso cref="PhoneDetailPhoneType"/>
+    /// <seealso cref="PhoneType"/>
     [JsonProperty("phone_type")]
     public string? PhoneType { get; set; }
 }

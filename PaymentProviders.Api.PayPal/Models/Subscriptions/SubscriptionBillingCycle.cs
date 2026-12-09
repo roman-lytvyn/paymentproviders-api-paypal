@@ -14,7 +14,7 @@ public class SubscriptionBillingCycle
     public Frequency? Frequency { get; set; }
 
     /// <summary>The tenure type of the billing cycle. In case of a plan having trial cycle, only 2 trial cycles are allowed per plan.</summary>
-    /// <seealso cref="SubscriptionBillingCycleTenureType"/>
+    /// <seealso cref="TenureType"/>
     [JsonProperty("tenure_type")]
     public string? TenureType { get; set; }
 

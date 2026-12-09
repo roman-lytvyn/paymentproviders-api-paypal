@@ -12,7 +12,7 @@ public class SubscriptionCardVaultResponse
     public string? Id { get; set; }
 
     /// <summary>The vault status.</summary>
-    /// <seealso cref="SubscriptionCardVaultResponseStatus"/>
+    /// <seealso cref="VaultStatus"/>
     [Obsolete("Deprecated by PayPal.")]
     [JsonProperty("status")]
     public string? Status { get; set; }

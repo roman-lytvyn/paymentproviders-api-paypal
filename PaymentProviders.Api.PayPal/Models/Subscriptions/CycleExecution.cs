@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.Models;
 public class CycleExecution
 {
     /// <summary>The type of the billing cycle.</summary>
-    /// <seealso cref="CycleExecutionTenureType"/>
+    /// <seealso cref="TenureType"/>
     [JsonProperty("tenure_type")]
     public string? TenureType { get; set; }
 

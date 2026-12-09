@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 /// <summary>Webhooks in the sandbox.</summary>
 public class WebhooksTests : TestsBase
 {
-	private const string EventName = "PAYMENT.CAPTURE.COMPLETED";
+	private const string EventName = PayPalEventTypes.PaymentCaptureCompleted;
 
 	[Test]
 	public async Task AWebhookCanBeCreatedChangedSimulatedAndDeleted()
@@ -73,6 +73,6 @@ public class WebhooksTests : TestsBase
 
 		var result = Ok(await Client.Webhooks.VerifySignatureAsync(headers, webhookId, "{\"id\":\"WH-1\"}"));
 
-		Assert.That(result.Value!.VerificationStatus, Is.EqualTo("FAILURE"));
+		Assert.That(result.Value!.VerificationStatus, Is.EqualTo(WebhookVerificationStatus.Failure));
 	}
 }

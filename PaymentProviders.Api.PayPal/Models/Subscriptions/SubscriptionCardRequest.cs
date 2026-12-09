@@ -27,7 +27,7 @@ public class SubscriptionCardRequest
     public string? Type { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="SubscriptionCardRequestBrand"/>
+    /// <seealso cref="CardNetwork"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 

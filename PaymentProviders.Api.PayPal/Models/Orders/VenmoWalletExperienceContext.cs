@@ -10,7 +10,7 @@ public class VenmoWalletExperienceContext
     public string? BrandName { get; set; }
 
     /// <summary>The location from which the shipping address is derived.</summary>
-    /// <seealso cref="VenmoWalletExperienceContextShippingPreference"/>
+    /// <seealso cref="ShippingPreference"/>
     [JsonProperty("shipping_preference")]
     public string? ShippingPreference { get; set; }
 
@@ -19,7 +19,7 @@ public class VenmoWalletExperienceContext
     public CallbackConfiguration? OrderUpdateCallbackConfig { get; set; }
 
     /// <summary>Configures a Continue or Pay Now checkout flow.</summary>
-    /// <seealso cref="VenmoWalletExperienceContextUserAction"/>
+    /// <seealso cref="OrderUserAction"/>
     [JsonProperty("user_action")]
     public string? UserAction { get; set; }
 }

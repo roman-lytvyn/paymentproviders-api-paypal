@@ -10,7 +10,7 @@ public class PayoutHeader
     public string? PayoutBatchId { get; set; }
 
     /// <summary>The PayPal-generated payout status. If the payout passes preliminary checks, the status is <c>PENDING</c>.</summary>
-    /// <seealso cref="BatchEnum"/>
+    /// <seealso cref="PayoutBatchStatus"/>
     [JsonProperty("batch_status")]
     public string? BatchStatus { get; set; }
 

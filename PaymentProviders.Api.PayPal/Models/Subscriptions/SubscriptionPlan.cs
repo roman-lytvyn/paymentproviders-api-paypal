@@ -19,7 +19,7 @@ public class SubscriptionPlan
     public string? Name { get; set; }
 
     /// <summary>The plan status.</summary>
-    /// <seealso cref="SubscriptionPlanStatus"/>
+    /// <seealso cref="PlanStatus"/>
     [JsonProperty("status")]
     public string? Status { get; set; }
 

@@ -12,7 +12,7 @@ public class TrackersTests : TestsBase
 	[Test]
 	public async Task TrackingIsRefusedWithoutThePermission()
 	{
-		var tracker = new TrackingTracker { TransactionId = Transaction, TrackingNumber = "TRACK1", Status = "SHIPPED", Carrier = "UPS" };
+		var tracker = new TrackingTracker { TransactionId = Transaction, TrackingNumber = "TRACK1", Status = "SHIPPED", Carrier = ShipmentCarrier.Ups };
 		var trackers = new TrackerCollection { Trackers = new List<TrackingTracker> { tracker } };
 
 		Forbidden(await Client.Trackers.CreateAsync(trackers));

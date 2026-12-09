@@ -14,12 +14,12 @@ public class CardResponseWithBillingAddress
     public string? LastDigits { get; set; }
 
     /// <summary>The card brand or network. Typically used in the response.</summary>
-    /// <seealso cref="CardResponseWithBillingAddressBrand"/>
+    /// <seealso cref="CardNetwork"/>
     [JsonProperty("brand")]
     public string? Brand { get; set; }
 
     /// <summary>Array of brands or networks associated with the card.</summary>
-    /// <seealso cref="CardResponseWithBillingAddressAvailableNetworks"/>
+    /// <seealso cref="CardNetwork"/>
     [JsonProperty("available_networks")]
     public List<string>? AvailableNetworks { get; set; }
 

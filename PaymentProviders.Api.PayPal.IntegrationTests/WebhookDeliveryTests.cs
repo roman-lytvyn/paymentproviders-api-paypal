@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using PaymentProviders.Api.PayPal.Models;
 
@@ -9,9 +10,9 @@ namespace PaymentProviders.Api.PayPal.IntegrationTests;
 /// </summary>
 public class WebhookDeliveryTests : TestsBase
 {
-	private const string ProductCreated = "CATALOG.PRODUCT.CREATED";
-	private const string PlanCreated = "BILLING.PLAN.CREATED";
-	private const string CaptureCompleted = "PAYMENT.CAPTURE.COMPLETED";
+	private const string ProductCreated = PayPalEventTypes.CatalogProductCreated;
+	private const string PlanCreated = PayPalEventTypes.BillingPlanCreated;
+	private const string CaptureCompleted = PayPalEventTypes.PaymentCaptureCompleted;
 
 	/// <summary>The webhook ID PayPal signs a simulated event with when it is sent to an address rather than a webhook.</summary>
 	private const string SimulatorWebhookId = "WEBHOOK_ID";
@@ -79,6 +80,10 @@ public class WebhookDeliveryTests : TestsBase
 		var delivery = await _inbox.WaitForAsync(candidate => (string?)JObject.Parse(candidate.Text)["id"] == simulated.Id, Delivery, "the simulated event");
 
 		await AssertSignedAsync(delivery, SimulatorWebhookId);
+
+		var parsed = JsonConvert.DeserializeObject<PayPalEvent>(delivery.Text)!;
+		Assert.That(parsed.Capture?.Id, Is.EqualTo((string?)JObject.Parse(delivery.Text)["resource"]?["id"]), "The capture property was not filled from the delivery.");
+		Assert.That(parsed.Other, Is.Null);
 	}
 
 	/// <summary>
